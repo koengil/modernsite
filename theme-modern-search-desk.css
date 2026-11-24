@@ -1,0 +1,162 @@
+/* =============================================================================
+   Identidade Modern Search Desk sobre a base neutra de styles.css.
+
+   Carregue depois de styles.css. Só redefine tokens e ajusta algumas peças;
+   não muda estrutura nem copy.
+   Fonte dos valores: tokens.json do design system (sync de 28/10/2026).
+   Exceções ao sistema, por decisão do projeto: cantos de 4px, tipografia,
+   cor escura (#18241c) e botão primário branco.
+   As fontes Onest e STIX Two Text são carregadas no <head> do index.html.
+   ============================================================================= */
+
+/* 1. Tokens do design system, com os nomes do próprio sistema ------------------ */
+
+:root {
+  --ink-soft: #63636b;
+  --ground: #ffffff;
+  --well: #f7f7f8;
+  --border: #e4e4e7;
+  --hairline: #ebebeb;
+  --accent: #3d6fe0;
+}
+
+/* 2. Tokens do projeto, que não existem no design system --------------------- */
+/* O design system só tem tema claro, e o escuro dele é ink (#18181b). Por decisão
+   do projeto em 22/11/2026, o escuro da landing é #18241c, nas faixas escuras e
+   no texto principal. Os cinzas e as linhas abaixo têm o mesmo matiz verde.
+   Falta levar estes tokens para o sistema. */
+
+:root {
+  --dark: #18241c;             /* faixas escuras e texto principal: 16:1 com ground */
+  --dark-raised: #1f2e24;      /* área demarcada sobre dark, como o painel dos mocks */
+  --on-dark: #ffffff;          /* texto sobre dark: 16:1 */
+  --on-dark-soft: #d3d9d5;     /* texto secundário sobre dark: 11.2:1 */
+  --on-dark-muted: #a0aaa3;    /* texto terciário sobre dark: 6.7:1 */
+  --dark-line-strong: #687b6f; /* contorno de controle sobre dark: 3.6:1 */
+  --dark-line: #3a4a40;        /* divisor e borda de card sobre dark */
+}
+
+/* 3. Ligação com os tokens da página ----------------------------------------- */
+
+:root {
+  /* Tipografia: títulos serifados e texto sem serifa, por decisão do projeto em
+     22/11/2026 (o design system usa Geist em tudo). A referência é amperos.com,
+     que usa Reckless nos títulos e STK Miso no texto, duas fontes comerciais.
+     Estas são as fontes livres que mais se aproximam delas em proporção e traço. */
+  --font-body: Onest, system-ui, sans-serif;
+  --font-display: "STIX Two Text", Georgia, "Times New Roman", serif;
+
+  /* Cantos: 4px em tudo, por decisão do projeto em 22/11/2026.
+     O design system usa de 6px a 16px e pílula nos badges. */
+  --radius-tag: 4px;
+  --radius-control: 4px;
+  --radius-card: 4px;
+
+  --bg: var(--ground);
+  --bg-subtle: var(--well);
+  --bg-raised: var(--well);
+  --fg: var(--dark);
+  --fg-muted: var(--ink-soft);
+  --fg-subtle: var(--ink-soft);
+  --line: var(--hairline);
+  --line-control: var(--border);
+  --line-card: var(--hairline);
+
+  /* Botão primário: branco sobre as faixas escuras e escuro sobre as claras, por
+     decisão do projeto em 22/11/2026 (o design system usa accent, azul). */
+  --cta-bg: var(--dark);
+  --cta-fg: var(--on-dark);
+}
+
+.surface-dark {
+  --bg: var(--dark);
+  --bg-raised: var(--dark-raised);
+  --fg: var(--on-dark);
+  --fg-muted: var(--on-dark-soft);
+  --fg-subtle: var(--on-dark-muted);
+  --line: var(--dark-line);
+  --line-control: var(--dark-line-strong);
+  --line-card: var(--dark-line);
+  --cta-bg: var(--on-dark);
+  --cta-fg: var(--dark);
+}
+
+/* 4. Ajustes de peça --------------------------------------------------------- */
+
+/* Texto: Onest em 450 tem a mesma espessura de traço do texto da referência */
+body {
+  font-weight: 450;
+}
+
+/* Títulos: serifa em peso 400, com entrelinha e espaçamento da referência.
+   balance evita linha órfã (o h1 do wireframe quebra em "C-" / "level"). */
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.hero__title {
+  line-height: 1;
+}
+
+.solutions__title,
+.network__title {
+  letter-spacing: -0.02em;
+}
+
+.feature__title {
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+
+/* Depoimentos: na referência as citações usam a serifa dos títulos */
+.quote-card__quote {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Nome nos cards de sócios: mesmo ajuste dos subtítulos */
+.partner-card__name {
+  letter-spacing: -0.005em;
+}
+
+/* Marca: o texto alternativo do logo usa a fonte de texto */
+.brand {
+  font-family: var(--font-body);
+}
+
+/* Foco: anel de 2px em accent, afastado 2px */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Botão primário: no hover o fundo recebe um pouco da cor do texto, em 140ms;
+   pressionar reduz para 0.97 em 90ms */
+.btn--primary {
+  transition: background-color 140ms, transform 90ms;
+}
+
+.btn--primary:hover {
+  background: color-mix(in srgb, var(--cta-bg) 88%, var(--cta-fg));
+  opacity: 1;
+}
+
+.btn--primary:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--primary {
+    transition: none;
+  }
+
+  .btn--primary:active {
+    transform: none;
+  }
+}

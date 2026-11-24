@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Modern Executive Solutions | C-level executive search</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Modern Executive Solutions leads C-level executive searches on its own AI platform. Criteria you approve, assessments backed by evidence, and consultants who make every call.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..600&family=STIX+Two+Text&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme-modern-search-desk.css">
+<link rel="preload" as="image" href="assets/hero/hero-background-poster.jpg" fetchpriority="high">
+<script src="nav.js" defer></script>
+<script src="hero-video.js" defer></script>
+<script src="reveal.js" defer></script>
+<script src="success-profile.js" defer></script>
+<script src="target-market.js" defer></script>
+<script src="assessment.js" defer></script>
+<script src="carousel.js" defer></script>
+<script src="globe.js" defer></script>
+</head>
+<body>
+
+<!-- 1. Navigation: a bar fixed to the top of the window, over every section.
+     It starts on the dark surface, like the header under it; nav.js removes
+     surface-dark while a light section is under the bar, and the bar then takes
+     the page's light colours. Below 1024px the links collapse behind the menu
+     button. The button comes before the links so that Tab goes from it straight
+     into the open menu. -->
+<div class="site-nav surface-dark" data-nav>
+  <nav class="nav container" aria-label="Main">
+    <a class="nav__brand brand" href="#"><span class="nav__logo"><img class="brand__logo" src="assets/brand/modern-executive-solutions-logo-white.png" alt="Modern Executive Solutions" width="800" height="301"></span></a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu" data-nav-toggle>
+      <span class="nav__toggle-icon" aria-hidden="true"></span>
+    </button>
+    <div class="nav__links" id="nav-links">
+      <a href="#how-it-works">How it works</a>
+      <a href="#process">Our process</a>
+      <a href="#network">Network</a>
+      <a href="#insights">Insights</a>
+      <a href="#leadership">Leadership</a>
+    </div>
+    <div class="nav__actions">
+      <a class="nav__login" href="#contact">Contact</a>
+      <a class="btn btn--primary btn--sm" href="#contact">Schedule a call</a>
+    </div>
+  </nav>
+</div>
+
+<header class="page-header surface-dark">
+
+  <!-- 2. Hero -->
+  <section class="hero">
+    <div class="hero__frame">
+      <div class="hero__content">
+        <h1 class="hero__title">A new standard for <span class="nowrap">C-level</span> executive search</h1>
+        <p class="hero__lead">Modern Executive Solutions leads searches for CEOs, CFOs, CTOs and other <span class="nowrap">C-level</span> executives. Our consultants run every search on our own AI platform, so it starts from criteria you approve and every assessment shows its evidence.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#contact">Schedule a call</a>
+          <a class="btn btn--secondary" href="#how-it-works">See how it works</a>
+        </div>
+      </div>
+      <!-- Background video of the hero; the poster is its first frame. There is no autoplay
+           attribute on purpose: hero-video.js starts the video and leaves only the poster
+           for people who ask for reduced motion or data saving. -->
+      <div class="hero__media" aria-hidden="true">
+        <video muted loop playsinline preload="none" poster="assets/hero/hero-background-poster.jpg" width="1920" height="1080" disablepictureinpicture disableremoteplayback data-hero-video>
+          <source src="assets/hero/hero-background.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+</header>
+
+<main>
+
+  <!-- 4. How it works: 3 blocks -->
+  <section id="how-it-works" class="solutions surface-dark">
+    <div class="solutions__inner container">
+      <h2 class="solutions__title">We run your search end to end, from the brief to the first 90 days in the role</h2>
+
+      <!-- Product mocks drawn as inline SVG so they use the page fonts. Data comes from the
+           sample search in the project files (CFO, Northwind Industrial Group), plus the
+           placeholders named in each mock's comment. The mocks carried an "Illustrative
+           example" label until 24 Nov 2026, when it was removed. -->
+      <article class="feature" data-reveal>
+        <div class="feature__body">
+          <p class="feature__eyebrow">Success profile</p>
+          <h3 class="feature__title">Agree on what success looks like before anyone is sourced</h3>
+          <p class="feature__text">After the intake call, our platform drafts the job description and the briefing pack. Its success profile sets 5 to 6 weighted dimensions, each with a clear scoring scale. You approve it, and every candidate is measured against it.</p>
+          <a class="feature__cta btn btn--secondary btn--sm" href="#process">See the process</a>
+        </div>
+        <!-- Animated by success-profile.js, once each time the card comes on screen. It is a
+             flow: the approved success profile, two profiles measured against it, the
+             consultant's decision and the profiles that move on. The markup is the final
+             state: it is what shows with reduced motion and without JavaScript. -->
+        <div class="feature__media" aria-hidden="true" data-sp>
+          <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Example: profiles measured against the approved success profile move on to interview" font-family="Onest, system-ui, sans-serif" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- 1. The approved success profile -->
+  <g class="sp__source">
+    <rect x="224.5" y="24.5" width="191" height="27" rx="4" fill="#18241c" stroke="#3a4a40"/>
+    <path d="M236.5 33.5h9M236.5 38h9M236.5 42.5h5.5" stroke="#a0aaa3" stroke-width="1.5"/>
+    <text x="254" y="42" font-size="12" font-weight="500" fill="#ffffff">Success profile</text>
+    <text x="405" y="42" font-size="11" fill="#a0aaa3" text-anchor="end">Approved</text>
+  </g>
+
+  <!-- 2. From the profile to each candidate -->
+  <path class="sp__line sp__line--in" d="M320 52v12q0 8-8 8H186q-8 0-8 8v16" stroke="#687b6f"/>
+  <path class="sp__line sp__line--in" d="M320 52v12q0 8 8 8h126q8 0 8 8v16" stroke="#687b6f"/>
+  <path class="sp__tip sp__tip--in" d="M174 92.5l4 4 4-4M458 92.5l4 4 4-4" stroke="#687b6f"/>
+
+  <!-- 3. Two profiles measured against it. Card A starts dark like card B and turns
+       light when the consultant decides: the light version sits on top of the dark one. -->
+  <g class="sp__card sp__card--a"><g class="sp__press">
+    <rect x="44.5" y="100.5" width="267" height="149" rx="4" fill="#18241c" stroke="#3a4a40"/>
+    <rect x="66" y="122" width="40" height="40" rx="4" fill="#1f2e24"/>
+    <circle cx="86" cy="142" r="8.5" stroke="#ffffff" stroke-width="1.5"/>
+    <path d="M82.2 142.3l2.7 2.7 5.2-5.6" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="66" y="208" font-size="16" font-weight="500" fill="#ffffff">Strong match</text>
+    <text x="66" y="230" font-size="12.5" fill="#a0aaa3">Clears the bar on every dimension</text>
+    <g class="sp__card-on">
+      <rect x="44.5" y="100.5" width="267" height="149" rx="4" fill="#d3d9d5" stroke="#d3d9d5"/>
+      <rect x="66" y="122" width="40" height="40" rx="4" fill="#18241c" fill-opacity="0.1"/>
+      <circle cx="86" cy="142" r="8.5" stroke="#18241c" stroke-width="1.5"/>
+      <path d="M82.2 142.3l2.7 2.7 5.2-5.6" stroke="#18241c" stroke-width="1.5"/>
+      <text x="66" y="208" font-size="16" font-weight="500" fill="#18241c">Strong match</text>
+      <text x="66" y="230" font-size="12.5" fill="#18241c" fill-opacity="0.72">Clears the bar on every dimension</text>
+    </g>
+  </g></g>
+  <g class="sp__card sp__card--b">
+    <rect x="328.5" y="100.5" width="267" height="149" rx="4" fill="#18241c" stroke="#3a4a40"/>
+    <rect x="350" y="122" width="40" height="40" rx="4" fill="#1f2e24"/>
+    <circle cx="368.5" cy="140.5" r="6.5" stroke="#ffffff" stroke-width="1.5"/>
+    <path d="M373.3 145.3l5.2 5.2" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="350" y="208" font-size="16" font-weight="500" fill="#ffffff">Close match</text>
+    <text x="350" y="230" font-size="12.5" fill="#a0aaa3">One dimension to probe in interview</text>
+  </g>
+
+  <!-- 4. The consultant decides -->
+  <g class="sp__tag">
+    <path d="M198 124l4.6 13.2 2.6-5.1 5.4-2z" fill="#3d6fe0" stroke="#3d6fe0" stroke-width="1"/>
+    <rect x="210" y="136" width="86" height="24" rx="12" fill="#3d6fe0"/>
+    <text x="253" y="152.2" font-size="12" font-weight="500" fill="#ffffff" text-anchor="middle">Consultant</text>
+  </g>
+
+  <!-- 5. Both move on to the next stage -->
+  <path class="sp__line sp__line--out" d="M178 250v14q0 8 8 8h126q8 0 8 8v4" stroke="#687b6f"/>
+  <path class="sp__line sp__line--out" d="M462 250v14q0 8-8 8H328q-8 0-8 8v4" stroke="#687b6f"/>
+  <g class="sp__node">
+    <rect x="310" y="284" width="20" height="20" rx="4" fill="#3d6fe0"/>
+    <path class="sp__check" d="M315.6 294.3l3 3 5.8-6.2" stroke="#ffffff" stroke-width="1.5"/>
+  </g>
+  <path class="sp__line sp__line--stem" d="M320 304v16" stroke="#687b6f"/>
+  <path class="sp__tip sp__tip--stem" d="M316 316.5l4 4 4-4" stroke="#687b6f"/>
+  <g class="sp__result">
+    <rect x="96.5" y="324.5" width="447" height="43" rx="4" fill="#18241c" stroke="#3a4a40"/>
+    <rect x="116.5" y="337.5" width="13" height="17" rx="2" stroke="#ffffff" stroke-width="1.5"/>
+    <path d="M120 343.5h6M120 347.5h6" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="142" y="351" font-size="14" font-weight="500" fill="#ffffff">CFO · Northwind Industrial</text>
+    <text x="524" y="351" font-size="13" fill="#d3d9d5" text-anchor="end">Move on to interview</text>
+  </g>
+</svg>
+        </div>
+      </article>
+
+      <article class="feature" data-reveal>
+        <div class="feature__body">
+          <p class="feature__eyebrow">Target market</p>
+          <h3 class="feature__title">Start where the right leaders already are</h3>
+          <p class="feature__text">The briefing pack names the target companies in three priority tiers. Sourcing starts with Modern's own network and respects your off-limits rules.</p>
+        </div>
+        <!-- Animated by target-market.js while the card is on screen. It is a deck of leaders
+             from the market map: the front card shows one leader and gives way to the next.
+             Without JavaScript and with reduced motion, the first leader stays. Elena Vasquez
+             comes from the sample search in the project files; the other two are placeholders. -->
+        <div class="feature__media" aria-hidden="true" data-tm>
+          <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Example: leaders from the market map, shown one at a time" font-family="Onest, system-ui, sans-serif" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- The deck behind the front card -->
+  <rect class="tm__back tm__back--far" x="112.5" y="108.5" width="415" height="148" rx="4" fill="#1f2e24" fill-opacity="0.6" stroke="#3a4a40" stroke-opacity="0.6"/>
+  <rect class="tm__back tm__back--near" x="92.5" y="129.5" width="455" height="148" rx="4" fill="#1f2e24" stroke="#3a4a40"/>
+
+  <!-- One front card per leader, all in the same place; only .is-current shows -->
+  <g class="tm__card is-current">
+    <rect x="72.5" y="150.5" width="495" height="148" rx="4" fill="#d3d9d5"/>
+    <g class="tm__head">
+      <text x="96" y="198" font-family="STIX Two Text, Georgia, serif" font-size="22" fill="#18241c">Elena Vasquez</text>
+      <rect x="484" y="178" width="60" height="28" rx="4" fill="#eaf0fc"/>
+      <text x="514" y="196.5" font-size="13" font-weight="500" fill="#24489c" text-anchor="middle">Tier 1</text>
+    </g>
+    <line class="tm__rule" x1="96" y1="224.5" x2="544" y2="224.5" stroke="#18241c" stroke-opacity="0.16"/>
+    <g class="tm__row" font-size="13" fill="#18241c">
+      <circle cx="110" cy="261.5" r="14" fill-opacity="0.1"/>
+      <text x="110" y="265.3" font-size="10.5" font-weight="600" text-anchor="middle">EV</text>
+      <text x="134" y="266" font-weight="500">CFO<tspan dx="6" fill-opacity="0.4">•</tspan><tspan dx="6">Atlas Manufacturing Partners</tspan></text>
+      <text x="524" y="266" text-anchor="end"><tspan fill-opacity="0.25">|</tspan><tspan dx="12" fill-opacity="0.6">Stage</tspan><tspan dx="7" font-weight="500">In pipeline</tspan></text>
+      <path d="M532 259.5l4 4 4-4" fill="none" stroke="#18241c" stroke-opacity="0.5" stroke-width="1.5"/>
+    </g>
+  </g>
+  <g class="tm__card">
+    <rect x="72.5" y="150.5" width="495" height="148" rx="4" fill="#d3d9d5"/>
+    <g class="tm__head">
+      <text x="96" y="198" font-family="STIX Two Text, Georgia, serif" font-size="22" fill="#18241c">Daniel Okafor</text>
+      <rect x="484" y="178" width="60" height="28" rx="4" fill="#eaf0fc"/>
+      <text x="514" y="196.5" font-size="13" font-weight="500" fill="#24489c" text-anchor="middle">Tier 2</text>
+    </g>
+    <line class="tm__rule" x1="96" y1="224.5" x2="544" y2="224.5" stroke="#18241c" stroke-opacity="0.16"/>
+    <g class="tm__row" font-size="13" fill="#18241c">
+      <circle cx="110" cy="261.5" r="14" fill-opacity="0.1"/>
+      <text x="110" y="265.3" font-size="10.5" font-weight="600" text-anchor="middle">DO</text>
+      <text x="134" y="266" font-weight="500">Divisional CFO<tspan dx="6" fill-opacity="0.4">•</tspan><tspan dx="6">Meridian Industrial</tspan></text>
+      <text x="524" y="266" text-anchor="end"><tspan fill-opacity="0.25">|</tspan><tspan dx="12" fill-opacity="0.6">Stage</tspan><tspan dx="7" font-weight="500">Engaged</tspan></text>
+      <path d="M532 259.5l4 4 4-4" fill="none" stroke="#18241c" stroke-opacity="0.5" stroke-width="1.5"/>
+    </g>
+  </g>
+  <g class="tm__card">
+    <rect x="72.5" y="150.5" width="495" height="148" rx="4" fill="#d3d9d5"/>
+    <g class="tm__head">
+      <text x="96" y="198" font-family="STIX Two Text, Georgia, serif" font-size="22" fill="#18241c">Priya Raman</text>
+      <rect x="484" y="178" width="60" height="28" rx="4" fill="#eaf0fc"/>
+      <text x="514" y="196.5" font-size="13" font-weight="500" fill="#24489c" text-anchor="middle">Tier 3</text>
+    </g>
+    <line class="tm__rule" x1="96" y1="224.5" x2="544" y2="224.5" stroke="#18241c" stroke-opacity="0.16"/>
+    <g class="tm__row" font-size="13" fill="#18241c">
+      <circle cx="110" cy="261.5" r="14" fill-opacity="0.1"/>
+      <text x="110" y="265.3" font-size="10.5" font-weight="600" text-anchor="middle">PR</text>
+      <text x="134" y="266" font-weight="500">CFO<tspan dx="6" fill-opacity="0.4">•</tspan><tspan dx="6">Harlow Components</tspan></text>
+      <text x="524" y="266" text-anchor="end"><tspan fill-opacity="0.25">|</tspan><tspan dx="12" fill-opacity="0.6">Stage</tspan><tspan dx="7" font-weight="500">Identified</tspan></text>
+      <path d="M532 259.5l4 4 4-4" fill="none" stroke="#18241c" stroke-opacity="0.5" stroke-width="1.5"/>
+    </g>
+  </g>
+</svg>
+        </div>
+      </article>
+
+      <article class="feature" data-reveal>
+        <div class="feature__body">
+          <p class="feature__eyebrow">Evidence-based assessment</p>
+          <h3 class="feature__title">Every score shows where it came from</h3>
+          <p class="feature__text">Our consultants interview each candidate with a guide tailored to their background. AI proposes scores backed by quotes from the interview, and the consultant confirms or changes every one.</p>
+        </div>
+        <!-- Animated by assessment.js, once each time the card comes on screen. It reads like a
+             chat: a candidate with the score the AI proposed, then the consultant's note on what
+             changed, typed in, and the score updating; then the same for a second candidate.
+             The markup is the final state: it is what shows with reduced motion and without
+             JavaScript. Elena Vasquez, her 4.6 and her quote come from the sample search in the
+             project files; Daniel Okafor and the other numbers are placeholders. -->
+        <div class="feature__media" aria-hidden="true" data-as>
+          <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Example: the consultant notes what changed in each candidate's score" font-family="Onest, system-ui, sans-serif" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Candidate 1: data-from is the score the AI proposed, data-to the one after the change -->
+  <g class="as__card" data-from="4.4" data-to="4.6">
+    <rect x="40.5" y="36.5" width="372" height="92" rx="4" fill="#d3d9d5"/>
+    <text x="60" y="63.5" font-size="13" font-weight="500" fill="#18241c">Elena Vasquez</text>
+    <text x="392" y="63.5" font-size="12" fill="#18241c" fill-opacity="0.6" text-anchor="end">AI proposed 4.4</text>
+    <line x1="60" y1="76.5" x2="392" y2="76.5" stroke="#18241c" stroke-opacity="0.16"/>
+    <text class="as__score" x="60" y="113" font-family="STIX Two Text, Georgia, serif" font-size="30" fill="#18241c">4.6</text>
+    <g class="as__delta">
+      <rect x="110" y="93" width="50" height="24" rx="4" fill="#eaf0fc"/>
+      <text x="135" y="109.3" font-size="12" font-weight="500" fill="#24489c" text-anchor="middle">↑ 0.2</text>
+    </g>
+    <text x="172" y="109.3" font-size="12" fill="#18241c" fill-opacity="0.6">weighted score</text>
+    <rect x="272" y="102" width="120" height="6" rx="3" fill="#18241c" fill-opacity="0.12"/>
+    <rect class="as__bar" x="272" y="102" width="110.4" height="6" rx="3" fill="#18241c"/>
+  </g>
+  <g class="as__note">
+    <rect x="228.5" y="136.5" width="371" height="56" rx="4" fill="#18241c" stroke="#3a4a40"/>
+    <text class="as__line" x="248" y="160.5" font-size="12.5" font-weight="500" fill="#ffffff">Raised M&amp;A to 5</text>
+    <text class="as__line as__line--quote" x="248" y="178.5" font-size="12" font-style="italic" fill="#a0aaa3">“I ran it as one program, not three deals.” · 14:05</text>
+  </g>
+
+  <!-- Candidate 2 -->
+  <g class="as__card" data-from="4.1" data-to="3.9">
+    <rect x="40.5" y="206.5" width="372" height="92" rx="4" fill="#d3d9d5"/>
+    <text x="60" y="233.5" font-size="13" font-weight="500" fill="#18241c">Daniel Okafor</text>
+    <text x="392" y="233.5" font-size="12" fill="#18241c" fill-opacity="0.6" text-anchor="end">AI proposed 4.1</text>
+    <line x1="60" y1="246.5" x2="392" y2="246.5" stroke="#18241c" stroke-opacity="0.16"/>
+    <text class="as__score" x="60" y="283" font-family="STIX Two Text, Georgia, serif" font-size="30" fill="#18241c">3.9</text>
+    <g class="as__delta">
+      <rect x="110" y="263" width="50" height="24" rx="4" fill="#eaf0fc"/>
+      <text x="135" y="279.3" font-size="12" font-weight="500" fill="#24489c" text-anchor="middle">↓ 0.2</text>
+    </g>
+    <text x="172" y="279.3" font-size="12" fill="#18241c" fill-opacity="0.6">weighted score</text>
+    <rect x="272" y="272" width="120" height="6" rx="3" fill="#18241c" fill-opacity="0.12"/>
+    <rect class="as__bar" x="272" y="272" width="93.6" height="6" rx="3" fill="#18241c"/>
+  </g>
+  <g class="as__note">
+    <rect x="228.5" y="306.5" width="371" height="56" rx="4" fill="#18241c" stroke="#3a4a40"/>
+    <text class="as__line" x="248" y="330.5" font-size="12.5" font-weight="500" fill="#ffffff">Lowered board comms to 3</text>
+    <text class="as__line as__line--quote" x="248" y="348.5" font-size="12" font-style="italic" fill="#a0aaa3">No board-facing role yet.</text>
+  </g>
+
+  <!-- The consultant's cursor. It is drawn at the last note; the script moves it there
+       from the first one. The caret only shows while a line is being typed. -->
+  <rect class="as__caret" x="0" y="0" width="1.5" height="13" fill="#ffffff" opacity="0"/>
+  <g class="as__tag">
+    <path d="M492 286l4.6 13.2 2.6-5.1 5.4-2z" fill="#3d6fe0" stroke="#3d6fe0" stroke-width="1"/>
+    <rect x="504" y="298" width="86" height="24" rx="12" fill="#3d6fe0"/>
+    <text x="547" y="314.2" font-size="12" font-weight="500" fill="#ffffff" text-anchor="middle">Consultant</text>
+  </g>
+</svg>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. Network -->
+  <section id="network" class="network">
+    <div class="network__inner container container--narrow">
+      <h2 class="network__title">We search for the right profiles, wherever they are</h2>
+      <p class="network__text">Every search starts with Modern's own network of executives, then maps the wider market against the success profile you approved.</p>
+    </div>
+    <!-- Dotted globe drawn by globe.js. The points and their city labels are illustrative:
+         they do not stand for real offices or people. Without JavaScript, only the
+         outline of the reserved area shows. -->
+    <div class="network__globe" aria-hidden="true" data-globe></div>
+  </section>
+
+  <!-- 6. How a search works, in 4 steps. The layout follows the feature-slides section of
+       amperos.com: heading on the left and a horizontal track of large cards on the right.
+       Each card has a background photo from Unsplash: Brief by Jakub Żerdzicki, Source by
+       Stephen Harlan, Assess by Dylan Gillis and Hire by Ambre Estève. carousel.js links
+       the dots to the track. -->
+  <section id="process" class="process surface-dark" aria-labelledby="process-title">
+    <div class="process__inner" data-scroller>
+      <div class="process__head">
+        <p class="process__eyebrow">Our process</p>
+        <h2 class="process__title" id="process-title">One team runs your search, in four steps.</h2>
+      </div>
+      <div class="process__track" data-scroller-track role="region" aria-label="Search steps" tabindex="0">
+        <!-- Each card has a background photo. The empty media area keeps the room above the
+             text, where the photo shows; the modifier on the img sets how the photo is framed. -->
+        <article class="step-card step-card--photo">
+          <img class="step-card__photo step-card__photo--brief" src="assets/process/brief.jpg" alt="" width="1200" height="1792" loading="lazy">
+          <div class="step-card__media" aria-hidden="true"></div>
+          <div class="step-card__body">
+            <p class="step-card__step">Step 1</p>
+            <h3 class="step-card__title">Brief</h3>
+            <p class="step-card__text">An intake call, the job description and a briefing pack with the success profile and target companies. Nothing moves until you approve it.</p>
+          </div>
+        </article>
+        <article class="step-card step-card--photo">
+          <img class="step-card__photo step-card__photo--source" src="assets/process/source.jpg" alt="" width="1200" height="800" loading="lazy">
+          <div class="step-card__media" aria-hidden="true"></div>
+          <div class="step-card__body">
+            <p class="step-card__step">Step 2</p>
+            <h3 class="step-card__title">Source</h3>
+            <p class="step-card__text">We map the market, starting with Modern's network, and approach the leaders who fit.</p>
+          </div>
+        </article>
+        <article class="step-card step-card--photo">
+          <img class="step-card__photo step-card__photo--assess" src="assets/process/assess.jpg" alt="" width="1200" height="1264" loading="lazy">
+          <div class="step-card__media" aria-hidden="true"></div>
+          <div class="step-card__body">
+            <p class="step-card__step">Step 3</p>
+            <h3 class="step-card__title">Assess</h3>
+            <p class="step-card__text">An initial screen and a technical assessment, both scored against the success profile. Our consultants decide who advances.</p>
+          </div>
+        </article>
+        <article class="step-card step-card--photo">
+          <img class="step-card__photo step-card__photo--hire" src="assets/process/hire.jpg" alt="" width="1200" height="1264" loading="lazy">
+          <div class="step-card__media" aria-hidden="true"></div>
+          <div class="step-card__body">
+            <p class="step-card__step">Step 4</p>
+            <h3 class="step-card__title">Hire</h3>
+            <p class="step-card__text">You receive a ranked slate and interview the finalists. We run references and the offer, then check in at 30, 60 and 90 days.</p>
+          </div>
+        </article>
+      </div>
+      <div class="process__foot">
+        <a class="process__link" href="#contact">Talk to a consultant</a>
+        <div class="carousel__dots" role="group" aria-label="Choose a step">
+          <button class="carousel__dot" type="button" aria-label="Step 1: Brief" aria-current="true"></button>
+          <button class="carousel__dot" type="button" aria-label="Step 2: Source"></button>
+          <button class="carousel__dot" type="button" aria-label="Step 3: Assess"></button>
+          <button class="carousel__dot" type="button" aria-label="Step 4: Hire"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Partner insights carousel -->
+  <section id="insights" class="testimonials" aria-label="Partner insights">
+    <div class="testimonials__inner container">
+      <!-- Quotes from Modern's partners, from the "Partner Insights" section of
+           modernexecutivesolutions.com/insights (22/11/2026). These are partner views,
+           not client testimonials. carousel.js shows the slide of the selected dot. -->
+      <div class="carousel" data-carousel>
+        <div class="carousel__dots" role="group" aria-label="Choose an insight">
+          <button class="carousel__dot" type="button" aria-label="Insight from Kelly Carnes" aria-current="true"></button>
+          <button class="carousel__dot" type="button" aria-label="Insight from Bria Bass"></button>
+          <button class="carousel__dot" type="button" aria-label="Insight from Scott Macfarlane"></button>
+        </div>
+
+        <article class="quote-card is-active" data-slide>
+          <div class="quote-card__body">
+            <blockquote class="quote-card__quote">“Great talent decisions do not just fill roles; they fuel the future. They demand a deep understanding of your business goals, the strategic skills required to meet them, and the internal leaders ready to drive that growth.”</blockquote>
+            <div class="quote-card__author">
+              <p class="quote-card__name">Kelly Carnes</p>
+              <p class="quote-card__role">Partner</p>
+            </div>
+          </div>
+          <div class="quote-card__photo">
+            <img src="assets/partners/kelly-carnes.jpg" alt="Kelly Carnes" width="1300" height="1300" loading="lazy">
+          </div>
+        </article>
+
+        <article class="quote-card" data-slide>
+          <div class="quote-card__body">
+            <blockquote class="quote-card__quote">“It is easy to mistake consensus for leadership. If everyone agrees with your strategy today, you may be leading for yesterday. Bold leadership means having the courage and stamina to endure today's friction while building for where the world is going.”</blockquote>
+            <div class="quote-card__author">
+              <p class="quote-card__name">Bria Bass</p>
+              <p class="quote-card__role">Partner</p>
+            </div>
+          </div>
+          <div class="quote-card__photo">
+            <img src="assets/partners/bria-bass.jpg" alt="Bria Bass" width="1300" height="1300" loading="lazy">
+          </div>
+        </article>
+
+        <article class="quote-card" data-slide>
+          <div class="quote-card__body">
+            <blockquote class="quote-card__quote">“Today, human-centric risks are among the most consequential that companies face. Bold leadership means developing talent for roles that don't yet exist and preparing organizations for unpredictable futures.”</blockquote>
+            <div class="quote-card__author">
+              <p class="quote-card__name">Scott Macfarlane</p>
+              <p class="quote-card__role">Senior Partner</p>
+            </div>
+          </div>
+          <div class="quote-card__photo">
+            <img src="assets/partners/scott-macfarlane.jpg" alt="Scott Macfarlane" width="1300" height="1300" loading="lazy">
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Leadership cards -->
+  <section id="leadership" class="partners surface-dark">
+    <div class="partners__inner container">
+      <div class="partners__head">
+        <div>
+          <p class="partners__eyebrow">Leadership</p>
+          <h2 class="partners__title">The people behind Modern.</h2>
+        </div>
+        <a class="partners__link" href="https://modernexecutivesolutions.com/team">Meet the team</a>
+      </div>
+      <!-- The first 4 members of modernexecutivesolutions.com/team, with photo, name and
+           title as published there (22/11/2026). The name is in the text, so alt is empty. -->
+      <div class="partners__grid">
+        <article class="partner-card">
+          <div class="partner-card__media" aria-hidden="true">
+            <img src="assets/team/mark-oppenheimer.jpg" alt="" width="473" height="445" loading="lazy">
+          </div>
+          <h3 class="partner-card__name">Mark Oppenheimer</h3>
+          <p class="partner-card__role">Founder &amp; CEO</p>
+        </article>
+        <article class="partner-card">
+          <div class="partner-card__media" aria-hidden="true">
+            <img src="assets/team/michelle-domanico.jpg" alt="" width="473" height="445" loading="lazy">
+          </div>
+          <h3 class="partner-card__name">Michelle Domanico</h3>
+          <p class="partner-card__role">Co-Founder &amp; Board Member</p>
+        </article>
+        <article class="partner-card">
+          <div class="partner-card__media" aria-hidden="true">
+            <img src="assets/team/apostol-nikolov.jpg" alt="" width="525" height="588" loading="lazy">
+          </div>
+          <h3 class="partner-card__name">Apostol Nikolov</h3>
+          <p class="partner-card__role">Chief Financial Officer</p>
+        </article>
+        <article class="partner-card">
+          <div class="partner-card__media" aria-hidden="true">
+            <img src="assets/team/mary-finley.jpg" alt="" width="525" height="558" loading="lazy">
+          </div>
+          <h3 class="partner-card__name">Mary Finley</h3>
+          <p class="partner-card__role">Chief Experience Officer</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. New: how we use AI, and the final call to action. Reuses the network section
+       layout (centered title and text) with the hero buttons. -->
+  <section id="contact" class="network">
+    <div class="network__inner container container--narrow">
+      <h2 class="network__title">AI proposes. Our consultants decide.</h2>
+      <p class="network__text">Nothing reaches you without a consultant's approval, and every AI suggestion is recorded with who made the call. If your company does not allow AI, we run your search without it.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#">Schedule a call</a>
+        <a class="btn btn--secondary" href="#how-it-works">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 10. Footer -->
+<footer class="footer">
+  <div class="footer__inner container">
+    <div class="footer__top">
+      <div class="footer__about">
+        <p class="footer__brand brand"><img class="brand__logo" src="assets/brand/modern-executive-solutions-logo-white.png" alt="Modern Executive Solutions" width="800" height="301"></p>
+        <div class="footer__social">
+          <a href="#">LinkedIn</a>
+          <a href="#">X</a>
+          <a href="#">YouTube</a>
+        </div>
+        <p>© 2026 [LEGAL ENTITY NAME]. All rights reserved.<br>[COMPANY ADDRESS]</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer">
+        <div class="footer__col">
+          <p class="footer__col-title">Explore</p>
+          <a href="#how-it-works">How it works</a>
+          <a href="#process">Our process</a>
+          <a href="#network">Network</a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Insights</p>
+          <a href="#insights">Partner insights</a>
+          <a href="#">Case studies</a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Company</p>
+          <a href="#leadership">Leadership</a>
+          <a href="https://modernexecutivesolutions.com/team">Team</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Get started</p>
+          <a href="#contact">Schedule a call</a>
+          <a href="#contact">Talk to a consultant</a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Trust</p>
+          <a href="#contact">How we use AI</a>
+          <a href="#">Confidentiality</a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Legal</p>
+          <a href="#">Privacy policy</a>
+          <a href="#">Terms of use</a>
+        </div>
+      </nav>
+    </div>
+    <p class="footer__legal">[LEGAL TEXT: confidentiality of candidate and client data, privacy notice for the US and Europe, and trademarks.]</p>
+  </div>
+</footer>
+
+</body>
+</html>

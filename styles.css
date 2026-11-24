@@ -1,0 +1,1625 @@
+/* =============================================================================
+   Landing page de busca de executivos C-level · base neutra (wireframe)
+
+   Os valores partem dos estilos inline originais. Mudaram depois, em 22/11/2026:
+   o hero (mídia de fundo de borda a borda), a section 4 (sem a linha divisória do
+   topo e com as faixas altas da referência) e a section 5 (área reservada para
+   o globo). A faixa de logos (5.3) foi removida em 23/11/2026.
+   A identidade visual entra por theme-modern-search-desk.css, carregado depois
+   deste arquivo: ele redefine os tokens dos blocos 1 e 2, e os componentes
+   (blocos 3 a 5) só usam var().
+   ============================================================================= */
+
+/* 1. Tokens ------------------------------------------------------------------ */
+
+:root {
+  /* Neutros do wireframe */
+  --neutral-0: #ffffff;
+  --neutral-100: #f5f5f5;
+  --neutral-200: #d9d9d9;
+  --neutral-300: #d4d4d4;
+  --neutral-400: #b5b5b5;
+  --neutral-500: #8a8a8a;
+  --neutral-600: #5c5c5c;
+  --neutral-800: #3d3d3d;
+  --neutral-850: #222222;
+  --neutral-900: #171717;
+
+  /* Tipografia */
+  --font-body: Inter, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --fs-legal: 12px;
+  --fs-caption: 13px;
+  --fs-small: 14px;
+  --fs-body: 16px;
+  --fs-lead: 18px;
+
+  /* Forma e medidas */
+  --radius-tag: 4px;
+  --radius-control: 6px;
+  --radius-card: 12px;
+  --container: 1200px;
+  --container-narrow: 720px;
+  --gutter: 24px;
+  --tap: 44px; /* altura mínima de um alvo de toque */
+  --nav-h: 68px; /* altura da barra de navegação fixa: 44px de conteúdo + 12px acima e abaixo */
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --nav-h: 80px; /* logo de 48px + 16px acima e abaixo */
+  }
+}
+
+/* 2. Superfícies ------------------------------------------------------------- */
+/* Clara é o padrão. .surface-dark redefine os mesmos nomes para a sua subárvore. */
+
+:root {
+  --bg: var(--neutral-0);
+  --bg-subtle: var(--neutral-100);
+  --bg-raised: var(--neutral-100);    /* área demarcada sobre o fundo */
+  --fg: var(--neutral-900);
+  --fg-muted: var(--neutral-600);
+  --fg-subtle: var(--neutral-600);
+  --line: var(--neutral-200);         /* divisores */
+  --line-control: var(--neutral-400); /* contorno de botões e tags */
+  --line-card: var(--neutral-200);    /* borda de cards */
+  --cta-bg: var(--neutral-900);
+  --cta-fg: var(--neutral-0);
+}
+
+.surface-dark {
+  --bg: var(--neutral-900);
+  --bg-raised: var(--neutral-850);
+  --fg: var(--neutral-0);
+  --fg-muted: var(--neutral-300);
+  --fg-subtle: var(--neutral-400);
+  --line: var(--neutral-800);
+  --line-control: var(--neutral-500);
+  --line-card: var(--neutral-600);
+  --cta-bg: var(--neutral-0);
+  --cta-fg: var(--neutral-900);
+
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* 3. Base -------------------------------------------------------------------- */
+
+/* As âncoras e o foco do teclado param abaixo da barra de navegação fixa */
+html {
+  scroll-padding-top: var(--nav-h);
+}
+
+/* Ao clicar num link do menu (ou em qualquer âncora), a página desliza até a
+   seção em vez de pular. A duração é a do navegador. Não vale para quem pede
+   movimento reduzido. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+p,
+blockquote {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+a:hover {
+  opacity: 0.75;
+}
+
+/* 4. Peças compartilhadas ---------------------------------------------------- */
+
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+/* Mantém junto um termo com hífen, como "C-level", que senão quebra no hífen */
+.nowrap {
+  white-space: nowrap;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* O logo é um PNG branco com fundo transparente, o mesmo da navegação do site
+   da marca. Nas superfícies claras o filtro o deixa preto, como o emblema
+   aparece no rodapé daquele site. */
+.brand__logo {
+  display: block;
+  width: auto;
+  height: 48px;
+  filter: brightness(0);
+}
+
+.surface-dark .brand__logo {
+  filter: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.btn--primary {
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+}
+
+.btn--secondary {
+  border: 1px solid var(--line-control);
+}
+
+.btn--sm {
+  min-height: var(--tap);
+  padding: 0 18px;
+  font-size: var(--fs-small);
+}
+
+/* 5. Sections ---------------------------------------------------------------- */
+
+/* 5.1 Navegação */
+
+/* A barra (.site-nav) fica fixa no topo da janela e acompanha a página inteira.
+   Com a página parada no topo ela não tem fundo próprio: fica sobre o escuro do
+   header. Quando a página rola, ganha o escuro da superfície com transparência
+   e o desfoque do que passa por baixo, com a borda de baixo se apagando em
+   degradê. O header reserva a altura dela (--nav-h), e as âncoras param abaixo
+   dela (scroll-padding-top, no bloco 3).
+   Até 1023px os links não cabem numa linha: ficam recolhidos atrás do botão de
+   menu, que depende de JavaScript (nav.js). */
+
+.page-header {
+  padding-top: var(--nav-h);
+}
+
+/* A barra troca de superfície conforme a seção que passa por baixo dela. Ela
+   nasce com .surface-dark, como o header; sobre uma seção clara, nav.js tira a
+   classe e a barra passa a usar as cores claras da página: fundo branco
+   translúcido, com o logo, os links e o botão no escuro da marca. As cores vêm
+   todas dos tokens da superfície, então aqui só entram a cor do texto e as
+   transições. O fundo de .surface-dark é anulado: o da barra é o ::before. */
+.site-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  background: none;
+  color: var(--fg);
+  transition: color 200ms ease;
+}
+
+.nav .btn--primary {
+  transition: background-color 200ms ease, color 200ms ease, transform 90ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav,
+  .nav .btn--primary {
+    transition: none;
+  }
+}
+
+/* O fundo fica num pseudo-elemento que passa 48px da barra, para a borda de baixo
+   poder se apagar aos poucos sem apagar o logo e os links: a máscara começa a
+   sumir 16px antes do fim da barra e termina 48px depois dele, numa curva suave.
+   Como essa sobra cobriria o topo do hero com a página parada, o fundo só aparece
+   depois que a página rola (.is-scrolled, posta por nav.js) ou com o menu aberto. */
+.site-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -48px;
+  z-index: -1;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - 64px),
+    rgb(0 0 0 / 0.84) calc(100% - 48px),
+    rgb(0 0 0 / 0.5) calc(100% - 32px),
+    rgb(0 0 0 / 0.16) calc(100% - 16px),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - 64px),
+    rgb(0 0 0 / 0.84) calc(100% - 48px),
+    rgb(0 0 0 / 0.5) calc(100% - 32px),
+    rgb(0 0 0 / 0.16) calc(100% - 16px),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 200ms ease, background-color 200ms ease;
+  pointer-events: none;
+}
+
+.site-nav.is-scrolled::before,
+.site-nav.is-open::before,
+html:not(.js) .site-nav::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav::before {
+    transition: none;
+  }
+}
+
+/* Sem suporte a desfoque, o fundo fica quase sólido para o texto não se misturar
+   com o que passa por baixo */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-nav::before {
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+  }
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 12px;
+}
+
+.nav__brand,
+.nav__links a,
+.nav__login {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  text-decoration: none;
+}
+
+.nav__brand {
+  font-size: 20px;
+}
+
+.nav {
+  --logo-h: 40px;
+}
+
+.nav .brand__logo {
+  height: var(--logo-h);
+}
+
+/* Na barra o logo acompanha a cor do texto (branco sobre as seções escuras, o
+   escuro da marca sobre as claras): o PNG vira a máscara de um bloco pintado com
+   a cor do texto, e a imagem fica invisível, só para dar o tamanho e o texto
+   alternativo. Sem suporte a máscara, a imagem aparece, com o filtro de
+   .brand__logo escurecendo-a nas superfícies claras. */
+@supports (mask-image: url("x.png")) or (-webkit-mask-image: url("x.png")) {
+  .nav__logo {
+    display: block;
+    background-color: currentColor;
+    -webkit-mask: url("assets/brand/modern-executive-solutions-logo-white.png") center / contain no-repeat;
+    mask: url("assets/brand/modern-executive-solutions-logo-white.png") center / contain no-repeat;
+  }
+
+  .nav__logo .brand__logo {
+    opacity: 0;
+  }
+}
+
+.nav__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  font-size: var(--fs-small);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: var(--fs-small);
+}
+
+.nav__login {
+  padding-inline: 8px;
+}
+
+/* Botão de menu: duas linhas que viram um X quando o menu está aberto */
+.nav__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nav__toggle-icon {
+  position: relative;
+  width: 20px;
+  height: 10px;
+}
+
+.nav__toggle-icon::before,
+.nav__toggle-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transition: transform 200ms ease;
+}
+
+.nav__toggle-icon::before {
+  top: 0;
+}
+
+.nav__toggle-icon::after {
+  bottom: 0;
+}
+
+.nav__toggle[aria-expanded="true"] .nav__toggle-icon::before {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.nav__toggle[aria-expanded="true"] .nav__toggle-icon::after {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__toggle-icon::before,
+  .nav__toggle-icon::after {
+    transition: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  /* Sem JavaScript não há como abrir o menu: a barra volta para o fluxo da
+     página, com todos os links à mostra */
+  html:not(.js) .page-header {
+    padding-top: 0;
+  }
+
+  html:not(.js) .site-nav {
+    position: static;
+    background: var(--bg);
+  }
+
+  html:not(.js) .site-nav::before {
+    content: none;
+  }
+
+  /* Com JavaScript: logo à esquerda; à direita, as ações e o botão de menu.
+     Os links viram um painel abaixo da barra, que só aparece com o menu aberto. */
+  .js .nav__actions {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .js .nav__toggle {
+    order: 2;
+    display: inline-flex;
+  }
+
+  .js .nav__links {
+    order: 3;
+    display: none;
+    flex: 0 0 100%;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    box-sizing: border-box;
+    max-height: calc(100vh - var(--nav-h));
+    max-height: calc(100dvh - var(--nav-h));
+    overflow-y: auto;
+    padding-block: 8px;
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-body);
+  }
+
+  .js .nav__links a {
+    min-height: 48px;
+  }
+
+  .js .site-nav.is-open .nav__links {
+    display: flex;
+  }
+
+  /* Com o menu aberto o fundo fica mais fechado, para os links se lerem bem
+     sobre qualquer seção */
+  .js .site-nav.is-open::before {
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+  }
+}
+
+/* "Contact" e o botão levam ao mesmo lugar: em telas estreitas fica só o botão */
+@media (max-width: 639px) {
+  .js .nav__login {
+    display: none;
+  }
+}
+
+/* Abaixo de 360px o botão não cabe ao lado do logo e do menu; o do hero continua lá */
+@media (max-width: 359px) {
+  .js .nav__actions {
+    display: none;
+  }
+
+  .js .nav__toggle {
+    margin-left: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    --logo-h: 48px;
+    gap: 16px 32px;
+    padding-block: 16px;
+  }
+}
+
+/* 5.2 Hero */
+/* .hero__media é a mídia de fundo (um vídeo, com o primeiro quadro como poster;
+   quem dá o play é hero-video.js). Ela vai de uma borda à outra da janela, sem
+   moldura. Até 767px o texto vem antes e a mídia ocupa um bloco próprio; a
+   partir de 768px .hero__frame envolve os dois e o texto fica sobre a mídia,
+   alinhado com a navegação. */
+
+.hero {
+  padding-top: 8px;
+}
+
+.hero__frame {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 32px var(--gutter) 0;
+}
+
+.hero__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 400px;
+  overflow: hidden;
+  background: var(--bg-raised);
+}
+
+/* No vídeo os rostos ficam na metade de cima e as pessoas vão para a direita
+   conforme a câmera anda: o enquadramento puxa para lá, para o corte não tirar
+   os rostos (em cima, no desktop; dos lados, no bloco do celular). */
+.hero__media > video,
+.hero__media > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% 12%;
+}
+
+@media (min-width: 768px) {
+  .hero__frame {
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    /* Até 1920px de largura a altura para em 710px; em telas mais largas ela
+       volta a crescer (32% da largura), para o vídeo não virar uma tira e o
+       corte não chegar aos rostos. */
+    min-height: clamp(448px, 46vw, max(710px, 32vw));
+    overflow: hidden;
+    background: var(--bg-raised);
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: 48px var(--gutter);
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    background: none;
+  }
+
+  /* Com vídeo ou imagem, escurece o lado do texto para manter a leitura. O
+     escuro segura até o fim da coluna de texto (no máximo 60% da largura) e some
+     à direita, onde a mídia aparece limpa. No vídeo a câmera se move e as pessoas
+     passam por trás do texto, então o escuro é forte: medido em 23/11/2026 em 25
+     quadros do vídeo atual, de 768 a 1920px, o contraste mínimo é de 7:1 no
+     título e 5:1 no subtítulo. Medir de novo se a mídia mudar. */
+  .hero__media:has(> video, > img)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--bg) 88%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 82%, transparent) 36%,
+      color-mix(in srgb, var(--bg) 70%, transparent) 56%,
+      color-mix(in srgb, var(--bg) 30%, transparent) 70%,
+      transparent 86%
+    );
+  }
+}
+
+.hero__title {
+  max-width: 760px;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.hero__lead {
+  max-width: 560px;
+  font-size: var(--fs-lead);
+  color: var(--fg-muted);
+}
+
+/* Sobre a mídia, o texto fica na metade esquerda, onde o escuro é forte; a
+   metade direita fica para a imagem. */
+@media (min-width: 768px) {
+  .hero__title {
+    max-width: min(760px, 60%);
+  }
+
+  .hero__lead {
+    max-width: min(560px, 54%);
+  }
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* 5.4 Como a plataforma trabalha */
+
+/* Cada bloco tem o texto (.feature__body) e a área reservada para o mock de
+   produto (.feature__media). Até 1023px o mock vem em cima do texto. A partir
+   de 1024px ficam lado a lado, com as medidas da referência: mock de 400px de
+   altura à direita, texto encostado embaixo e 64px acima e abaixo da faixa. */
+
+.solutions__inner {
+  display: flex;
+  flex-direction: column;
+  padding-block: 104px 88px;
+}
+
+.solutions__title {
+  max-width: 520px;
+  margin-bottom: 48px;
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.feature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-block: 32px;
+}
+
+/* Entre um bloco e o seguinte, uma linha de 1px na cor do texto, bem leve: mais
+   forte no centro e apagando até sumir nas duas pontas. Fica no meio do respiro
+   entre os blocos, que é o padding de cada um. */
+.feature + .feature::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--fg) 24%, transparent) 50%,
+    transparent
+  );
+}
+
+.feature__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 520px;
+}
+
+.feature__media {
+  order: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: clamp(250px, 52vw, 400px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg-raised);
+}
+
+.feature__media > img,
+.feature__media > svg,
+.feature__media > canvas,
+.feature__media > video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.feature__media-label {
+  font-size: var(--fs-small);
+  color: var(--fg-subtle);
+}
+
+@media (min-width: 1024px) {
+  .solutions__inner {
+    padding-bottom: 176px;
+  }
+
+  .solutions__title {
+    margin-bottom: 72px;
+  }
+
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 55.5%);
+    align-items: end;
+    gap: 48px;
+    padding-block: 64px;
+  }
+
+  .feature__media {
+    order: 0;
+    height: 400px;
+  }
+}
+
+/* Entrada ao rolar: o texto e o mock de cada bloco começam 48px abaixo e
+   transparentes, e sobem para o lugar quando o bloco entra na tela (reveal.js põe
+   .is-revealed, uma vez só). O segundo na ordem de leitura entra 120ms depois: o
+   texto no celular, onde o mock vem em cima; o mock no desktop. Só vale com
+   JavaScript, e não vale para quem pede movimento reduzido. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] .feature__body,
+  .js [data-reveal] .feature__media {
+    opacity: 0;
+    transform: translateY(48px);
+    transition:
+      opacity 800ms ease,
+      transform 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .js [data-reveal] .feature__body {
+    transition-delay: 120ms;
+  }
+
+  .js [data-reveal].is-revealed .feature__body,
+  .js [data-reveal].is-revealed .feature__media {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (min-width: 1024px) {
+    .js [data-reveal] .feature__body {
+      transition-delay: 0ms;
+    }
+
+    .js [data-reveal] .feature__media {
+      transition-delay: 120ms;
+    }
+  }
+}
+
+/* Mock animado do bloco "Success profile" (success-profile.js). O SVG no HTML é
+   o estado final do fluxo, com o card escolhido já claro. O script esconde o
+   card (o painel inteiro) até a sequência começar e anima cada parte; aqui fica
+   só o ponto de apoio do clique: o card escolhido encolhe a partir do centro. */
+.sp__press {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* Mock animado do bloco "Target market" (target-market.js): uma pilha de cards
+   de líderes. Os cards da frente ficam todos no mesmo lugar e só o atual aparece;
+   o script troca um pelo outro. A divisória de cada card cresce da esquerda. */
+.tm__card {
+  opacity: 0;
+}
+
+.tm__card.is-current {
+  opacity: 1;
+}
+
+.tm__rule {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+}
+
+/* Mock animado do bloco "Evidence-based assessment" (assessment.js): um chat com
+   dois candidatos e as notas do consultor. A barra de cada score cresce (ou
+   encolhe) a partir da esquerda. */
+.as__bar {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+}
+
+/* Os três mocks animados ficam direto sobre o fundo da seção, sem o painel com
+   borda que .feature__media tem por padrão. */
+.feature__media[data-sp],
+.feature__media[data-tm],
+.feature__media[data-as] {
+  border: 0;
+  background: none;
+}
+
+/* Estes cards têm entrada própria, então não usam a entrada ao rolar que
+   .feature__media tem por padrão: ficam invisíveis até o script de cada um
+   marcar .is-ready, no disparo. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] .feature__media[data-sp],
+  .js [data-reveal] .feature__media[data-tm],
+  .js [data-reveal] .feature__media[data-as] {
+    opacity: 0;
+    transform: none;
+    transition: none;
+  }
+
+  .js [data-reveal] .feature__media[data-sp].is-ready,
+  .js [data-reveal] .feature__media[data-tm].is-ready,
+  .js [data-reveal] .feature__media[data-as].is-ready {
+    opacity: 1;
+  }
+}
+
+.feature__eyebrow {
+  font-size: var(--fs-small);
+  color: var(--fg-subtle);
+}
+
+.feature__title {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.feature__text {
+  color: var(--fg-muted);
+}
+
+.feature__cta {
+  margin-top: 8px;
+}
+
+/* 5.5 Rede global */
+
+.network {
+  background: var(--bg);
+}
+
+.network__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-block: 120px 56px;
+  text-align: center;
+}
+
+/* .network__globe é a área do globo, que globe.js desenha num canvas: um
+   quadrado de até 740px, do qual aparecem os 69% de cima; o resto é cortado
+   pela base da section. O globo ocupa 88% da largura (até 650px de diâmetro),
+   e a folga em volta é do brilho e dos rótulos. */
+
+.network__globe {
+  position: relative;
+  width: min(740px, 100% - 2 * var(--gutter));
+  aspect-ratio: 1 / 0.69;
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+.network__globe::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  border: 1px solid var(--line-control);
+  border-radius: 50%;
+  background: var(--bg-raised);
+}
+
+/* Rótulo de cada ponta da ligação no globo. globe.js cria os dois, troca o
+   texto e os posiciona por transform. */
+
+.network__globe-chip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px 3px 7px;
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  box-shadow: 0 1px 2px rgb(10 13 20 / 0.06), 0 8px 18px -8px rgb(24 36 28 / 0.28);
+  font-size: var(--fs-legal);
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  color: var(--fg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease-in-out;
+}
+
+.network__globe-chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fg);
+}
+
+.network__globe-chip.is-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .network__globe-chip {
+    transition: none;
+  }
+}
+
+.network__globe > img,
+.network__globe > svg,
+.network__globe > canvas,
+.network__globe > video {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* O globo vai sumindo na parte de baixo: fica inteiro até 64% da altura visível
+   e some de vez um pouco antes da base da área. (As porcentagens são da altura
+   do canvas, que é quadrado e só mostra os 69% de cima.) */
+.network__globe > canvas {
+  -webkit-mask-image: linear-gradient(to bottom, #000 44%, transparent 68%);
+  mask-image: linear-gradient(to bottom, #000 44%, transparent 68%);
+}
+
+/* Com o globo no lugar, o círculo do marcador some */
+.network__globe:has(> img, > svg, > canvas, > video)::before {
+  display: none;
+}
+
+.network__title {
+  max-width: 520px;
+  font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.network__text {
+  max-width: 420px;
+  color: var(--fg-muted);
+}
+
+/* 5.5b Processo em cards */
+/* Segue a seção de cards deslizantes da referência: título à esquerda e, à
+   direita, um trilho horizontal de cards grandes que sangra até a borda direita
+   da tela. Cada card tem uma foto de fundo e o texto embaixo, à esquerda. Até
+   1023px tudo fica empilhado, com o próximo card aparecendo na
+   borda. O trilho rola com toque, trackpad e teclado; carousel.js liga os
+   indicadores a ele. */
+
+.process__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "head"
+    "track"
+    "foot";
+  gap: 40px;
+  padding-block: 72px 96px;
+  /* Mesmo recuo à esquerda do .container; à direita o trilho vai até a borda */
+  padding-inline-start: max(var(--gutter), calc((100% - var(--container)) / 2));
+}
+
+.process__head {
+  grid-area: head;
+  padding-inline-end: var(--gutter);
+}
+
+.process__eyebrow,
+.step-card__step {
+  font-size: var(--fs-legal);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+.process__eyebrow {
+  margin-bottom: 12px;
+}
+
+.process__title {
+  font-size: clamp(30px, 3.2vw, 40px);
+  line-height: 1.1;
+}
+
+/* O trilho é uma grade de duas linhas (ilustração e texto) que os cards herdam
+   por subgrid. Assim o texto começa na mesma altura em todos os cards, mesmo
+   com descrições de tamanhos diferentes. */
+
+.process__track {
+  grid-area: track;
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 24px) / 1.1);
+  grid-template-rows: auto auto;
+  column-gap: 24px;
+  padding-inline-end: var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.process__track::-webkit-scrollbar {
+  display: none;
+}
+
+.step-card {
+  grid-row: 1 / span 2;
+  display: grid;
+  grid-template-rows: subgrid;
+  box-sizing: border-box;
+  border: 1px solid var(--line-card);
+  border-radius: var(--radius-card);
+  background: var(--bg-raised);
+  scroll-snap-align: start;
+}
+
+.step-card:last-child {
+  scroll-snap-align: end;
+}
+
+.step-card__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 32px 32px 0;
+}
+
+.step-card__media > img,
+.step-card__media > svg,
+.step-card__media > canvas,
+.step-card__media > video {
+  width: min(300px, 100%);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.step-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 32px;
+}
+
+/* Card com foto de fundo (hoje os quatro): a foto cobre o card inteiro, com um
+   véu leve por cima. O escuro que mantém a leitura fica preso ao bloco de
+   texto: cobre o texto inteiro, seja qual for a altura dele, e some 120px acima.
+   A área da ilustração (.step-card__media) fica vazia; um card sem foto ainda
+   pode pôr ali uma ilustração de 300px. */
+.step-card--photo {
+  position: relative;
+  overflow: hidden;
+}
+
+.step-card__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Enquadramento de cada foto, para o assunto ficar acima do texto */
+.step-card__photo--brief {
+  object-position: 50% 35%;
+}
+
+.step-card__photo--source {
+  object-position: 30% 50%;
+}
+
+/* Estas duas já foram baixadas recortadas na proporção do card, com o assunto
+   na parte de cima */
+.step-card__photo--assess,
+.step-card__photo--hire {
+  object-position: 50% 30%;
+}
+
+/* Sem ilustração, a área de cima fica vazia: esta altura mínima é o que deixa a
+   foto aparecer acima do texto quando os cards estão empilhados (abaixo de
+   1024px). É a altura que o marcador da ilustração ocupava. */
+.step-card--photo .step-card__media {
+  min-height: clamp(180px, 48vw, 332px);
+  padding: 0;
+}
+
+.step-card--photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg) 14%, transparent);
+}
+
+.step-card--photo .step-card__body {
+  position: relative;
+  z-index: 1;
+}
+
+.step-card--photo .step-card__body::before {
+  content: "";
+  position: absolute;
+  inset: -120px 0 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--bg) 94%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 84%, transparent) calc(100% - 120px),
+    transparent 100%
+  );
+}
+
+.step-card__title {
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.02em;
+}
+
+.step-card__text {
+  max-width: 405px;
+  line-height: 1.45;
+  color: var(--fg-muted);
+}
+
+.process__foot {
+  grid-area: foot;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding-inline-end: var(--gutter);
+}
+
+.process__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+@media (min-width: 1024px) {
+  .process__inner {
+    grid-template-columns: 380px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "head track"
+      "foot track";
+    gap: 24px 40px;
+    padding-block: 120px;
+  }
+
+  .process__head,
+  .process__foot {
+    padding-inline-end: 0;
+  }
+
+  .process__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: end;
+    justify-content: flex-end;
+    gap: 16px;
+  }
+
+  .process__track {
+    grid-auto-columns: min(80vw, 543px);
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 572px;
+  }
+}
+
+/* 5.6 Depoimentos em carrossel */
+/* O carrossel (.carousel) tem os indicadores e um slide (.quote-card) por
+   depoimento; carousel.js troca de slide sozinho a cada 5,6s, pelo indicador
+   clicado ou pelo gesto de arrastar. Cada slide tem
+   o texto (.quote-card__body) e a foto (.quote-card__photo). Até 1023px a foto
+   vem abaixo do texto. A partir de 1024px ficam lado a lado, com as medidas da
+   referência: indicadores no alto, texto encostado embaixo e foto à direita,
+   com 47,3% da largura. Sem JavaScript, os slides aparecem um abaixo do outro. */
+
+.testimonials {
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.testimonials__inner {
+  padding-block: 72px 96px;
+}
+
+.carousel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.js .carousel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.quote-card {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Troca de slide, com os tempos da referência. Os elementos do slide que sai
+   somem descendo 8px, em 250ms, do último para o primeiro (40ms entre eles).
+   Só depois os do slide que entra aparecem subindo 10px, em 475ms, cada um com
+   o seu atraso. Os slides ficam empilhados na mesma célula da grade, então a
+   altura do carrossel não muda na troca. carousel.js põe e tira as classes. */
+
+.js .quote-card {
+  grid-area: 2 / 1;
+  visibility: hidden;
+}
+
+.js .quote-card.is-active,
+.js .quote-card.is-leaving {
+  visibility: visible;
+}
+
+.js .quote-card__quote,
+.js .quote-card__author,
+.js .quote-card__photo {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.js .quote-card.is-active .quote-card__quote,
+.js .quote-card.is-active .quote-card__author,
+.js .quote-card.is-active .quote-card__photo {
+  opacity: 1;
+  transform: none;
+  transition: opacity 475ms ease-in-out, transform 475ms ease-in-out;
+}
+
+/* Atraso de entrada: espera a saída terminar (250ms na foto, 290ms no texto)
+   e soma o atraso de cada elemento na referência (citação 100ms, autor 200ms) */
+
+.js .quote-card.is-active .quote-card__photo {
+  transition-delay: 250ms;
+}
+
+.js .quote-card.is-active .quote-card__quote {
+  transition-delay: 390ms;
+}
+
+.js .quote-card.is-active .quote-card__author {
+  transition-delay: 490ms;
+}
+
+.js .quote-card.is-leaving .quote-card__quote,
+.js .quote-card.is-leaving .quote-card__author,
+.js .quote-card.is-leaving .quote-card__photo {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 250ms ease-in-out, transform 250ms ease-in-out;
+}
+
+.js .quote-card.is-leaving .quote-card__quote {
+  transition-delay: 40ms;
+}
+
+/* Com movimento reduzido a troca é imediata, e carousel.js não avança sozinho */
+@media (prefers-reduced-motion: reduce) {
+  .js .quote-card__quote,
+  .js .quote-card__author,
+  .js .quote-card__photo,
+  .carousel__dot,
+  .carousel__dot::before {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+.quote-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Indicadores: a marca visível tem 6px de altura; o padding leva a área de
+   toque a 24px. A margem negativa realinha a primeira marca com o texto.
+   Só aparecem com JavaScript, porque sem ele não fazem nada. */
+
+.carousel__dots {
+  display: none;
+  margin: -9px;
+}
+
+.js .carousel__dots {
+  display: flex;
+}
+
+.js .carousel > .carousel__dots {
+  grid-area: 1 / 1;
+  justify-self: start;
+}
+
+.carousel__dot {
+  box-sizing: content-box;
+  width: 6px;
+  height: 6px;
+  padding: 9px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carousel__dot::before {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-tag);
+  background: color-mix(in srgb, var(--fg) 50%, transparent);
+  transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carousel__dot[aria-current="true"] {
+  width: 19px;
+}
+
+.carousel__dot[aria-current="true"]::before {
+  background: var(--fg);
+}
+
+.quote-card__quote {
+  max-width: 456px;
+  font-size: clamp(24px, 2.1vw, 30px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.quote-card__author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 28px;
+}
+
+.quote-card__name {
+  font-weight: 600;
+}
+
+.quote-card__role {
+  color: var(--fg-muted);
+}
+
+.quote-card__photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  aspect-ratio: 628 / 680;
+  overflow: hidden;
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-card);
+  background: var(--bg-raised);
+}
+
+.quote-card__photo > img,
+.quote-card__photo > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 1024px) {
+  .testimonials__inner {
+    padding-block: 120px;
+  }
+
+  .quote-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 47.3%);
+    gap: 48px;
+  }
+
+  .quote-card__body {
+    justify-content: flex-end;
+  }
+
+  /* Os indicadores ficam no alto da coluna de texto, por cima do slide */
+  .js .carousel {
+    gap: 0;
+  }
+
+  .js .carousel > .carousel__dots {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    z-index: 1;
+  }
+}
+
+/* 5.7 Sócios em cards */
+/* Cards em retrato (3:4), como na referência. A foto (.partner-card__media)
+   ocupa o card inteiro e tem um degradê na frente, na base; o nome e o cargo
+   ficam por cima dele. */
+
+.partners__inner {
+  padding-block: 96px;
+}
+
+/* Cabeçalho da section: rótulo e título à esquerda, link à direita, alinhado
+   pela linha de base do título */
+
+.partners__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  align-items: last baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-bottom: 48px;
+}
+
+.partners__eyebrow {
+  margin-bottom: 12px;
+  font-size: var(--fs-legal);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+.partners__title {
+  font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1.1;
+}
+
+.partners__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Uma coluna no celular, duas a partir de 560px e quatro a partir de 1024px */
+
+.partners__grid {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 560px) {
+  .partners__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .partners__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.partner-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  box-sizing: border-box;
+  aspect-ratio: 3 / 4;
+  padding: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line-card);
+  border-radius: var(--radius-card);
+}
+
+.partner-card > :not(.partner-card__media) {
+  position: relative;
+}
+
+.partner-card__media {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-raised);
+}
+
+.partner-card__media > img,
+.partner-card__media > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Degradê na frente da foto: escurece só a base, onde ficam o nome e o cargo,
+   e deixa o rosto livre */
+.partner-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--bg) 94%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 80%, transparent) 22%,
+    transparent 52%
+  );
+}
+
+.partner-card__name {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.partner-card__role {
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+}
+
+/* 5.8 Rodapé */
+
+.footer {
+  background: var(--bg-subtle);
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding-block: 72px 56px;
+}
+
+.footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 48px;
+}
+
+.footer__about {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: var(--fs-caption);
+  color: var(--fg-muted);
+}
+
+.footer__brand {
+  font-size: 18px;
+  color: var(--fg);
+}
+
+.footer__brand .brand__logo {
+  height: 40px;
+}
+
+.footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.footer__social a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+.footer__nav {
+  flex: 4 1 560px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 24px;
+  font-size: var(--fs-small);
+}
+
+.footer__col {
+  flex: 1 1 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer__col-title {
+  font-weight: 600;
+}
+
+.footer__col a {
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+
+.footer__legal {
+  max-width: 960px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-legal);
+  color: var(--fg-muted);
+}
