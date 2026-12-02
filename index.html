@@ -11,20 +11,23 @@
 <link rel="stylesheet" href="theme-modern-search-desk.css">
 <link rel="preload" as="image" href="assets/hero/hero-background-poster.jpg" fetchpriority="high">
 <script src="nav.js" defer></script>
+<script src="page-theme.js" defer></script>
 <script src="hero-video.js" defer></script>
+<script src="hero-collapse.js" defer></script>
 <script src="reveal.js" defer></script>
 <script src="success-profile.js" defer></script>
 <script src="target-market.js" defer></script>
 <script src="assessment.js" defer></script>
+<script src="stack.js" defer></script>
 <script src="carousel.js" defer></script>
 <script src="globe.js" defer></script>
 </head>
 <body>
 
 <!-- 1. Navigation: a bar fixed to the top of the window, over every section.
-     It starts on the dark surface, like the header under it; nav.js removes
-     surface-dark while a light section is under the bar, and the bar then takes
-     the page's light colours. Below 1024px the links collapse behind the menu
+     It is always on the dark surface. At the top of the page it has no background;
+     once the page scrolls, nav.js adds is-scrolled and the bar shrinks into a
+     floating dark block. Below 1024px the links collapse behind the menu
      button. The button comes before the links so that Tab goes from it straight
      into the open menu. -->
 <div class="site-nav surface-dark" data-nav>
@@ -37,11 +40,11 @@
       <a href="#how-it-works">How it works</a>
       <a href="#process">Our process</a>
       <a href="#network">Network</a>
+      <a href="#case-studies">Case studies</a>
       <a href="#insights">Insights</a>
       <a href="#leadership">Leadership</a>
     </div>
     <div class="nav__actions">
-      <a class="nav__login" href="#contact">Contact</a>
       <a class="btn btn--primary btn--sm" href="#contact">Schedule a call</a>
     </div>
   </nav>
@@ -59,6 +62,18 @@
           <a class="btn btn--primary" href="#contact">Schedule a call</a>
           <a class="btn btn--secondary" href="#how-it-works">See how it works</a>
         </div>
+        <!-- Clients, on the bottom line of the hero, like the client row of crosby.ai's
+             hero. All six are on the "Proudly Serving:" strip of
+             modernexecutivesolutions.com, where the files come from (black logos); the
+             CSS paints them in the text colour (.client-logo in styles.css, block 4). -->
+        <ul class="hero__clients" role="list" aria-label="Clients">
+          <li><span class="client-logo client-logo--paypal"><img src="assets/clients/paypal.png" alt="PayPal" width="500" height="163"></span></li>
+          <li><span class="client-logo client-logo--mastercard"><img src="assets/clients/mastercard.png" alt="Mastercard" width="500" height="398"></span></li>
+          <li><span class="client-logo client-logo--barclays"><img src="assets/clients/barclays.png" alt="Barclays" width="500" height="134"></span></li>
+          <li><span class="client-logo client-logo--ups"><img src="assets/clients/ups.png" alt="UPS" width="401" height="400"></span></li>
+          <li><span class="client-logo client-logo--humana"><img src="assets/clients/humana.png" alt="Humana" width="500" height="103"></span></li>
+          <li><span class="client-logo client-logo--kraft-heinz"><img src="assets/clients/kraft-heinz.png" alt="Kraft Heinz" width="500" height="167"></span></li>
+        </ul>
       </div>
       <!-- Background video of the hero; the poster is its first frame. There is no autoplay
            attribute on purpose: hero-video.js starts the video and leaves only the poster
@@ -76,26 +91,39 @@
 <main>
 
   <!-- 4. How it works: 3 blocks -->
-  <section id="how-it-works" class="solutions surface-dark">
-    <div class="solutions__inner container">
-      <h2 class="solutions__title">We run your search end to end, from the brief to the first 90 days in the role</h2>
+  <section id="how-it-works" class="solutions">
+    <div class="solutions__inner">
+      <div class="container">
+        <h2 class="solutions__title">We run your search end to end, from the brief to the first 90 days in the role</h2>
+      </div>
 
       <!-- Product mocks drawn as inline SVG so they use the page fonts. Data comes from the
            sample search in the project files (CFO, Northwind Industrial Group), plus the
            placeholders named in each mock's comment. The mocks carried an "Illustrative
            example" label until 24 Nov 2026, when it was removed. -->
+      <!-- The three blocks are a stack (stack.js). On wide screens the stage stays fixed
+           while the page scrolls: the cards sit on top of each other as a deck, the front
+           card leaves upwards and the next one comes forward with its text. The section is
+           light; each mock sits in a .feature__card, the dark panel that moves (it carries
+           surface-dark, because the mocks are drawn for a dark background). The panel is
+           large and the mock inside it keeps its own size, 640x400 at most. On narrow screens, with reduced motion
+           or without JavaScript, the blocks follow each other down the page. The stage is
+           the container here, not .solutions__inner, so that in the stack it can use the
+           whole width of the window. -->
+      <div class="stack" data-stack>
+      <div class="stack__stage container">
       <article class="feature" data-reveal>
         <div class="feature__body">
           <p class="feature__eyebrow">Success profile</p>
-          <h3 class="feature__title">Agree on what success looks like before anyone is sourced</h3>
-          <p class="feature__text">After the intake call, our platform drafts the job description and the briefing pack. Its success profile sets 5 to 6 weighted dimensions, each with a clear scoring scale. You approve it, and every candidate is measured against it.</p>
+          <h3 class="feature__title">Agree on success before anyone is sourced</h3>
+          <p class="feature__text">You approve a success profile of 5 to 6 weighted dimensions. Every candidate is measured against it.</p>
           <a class="feature__cta btn btn--secondary btn--sm" href="#process">See the process</a>
         </div>
         <!-- Animated by success-profile.js, once each time the card comes on screen. It is a
              flow: the approved success profile, two profiles measured against it, the
              consultant's decision and the profiles that move on. The markup is the final
              state: it is what shows with reduced motion and without JavaScript. -->
-        <div class="feature__media" aria-hidden="true" data-sp>
+        <div class="feature__card surface-dark"><div class="feature__media" aria-hidden="true" data-sp>
           <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Example: profiles measured against the approved success profile move on to interview" font-family="Onest, system-ui, sans-serif" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <!-- 1. The approved success profile -->
   <g class="sp__source">
@@ -161,20 +189,20 @@
     <text x="524" y="351" font-size="13" fill="#d3d9d5" text-anchor="end">Move on to interview</text>
   </g>
 </svg>
-        </div>
+        </div></div>
       </article>
 
       <article class="feature" data-reveal>
         <div class="feature__body">
           <p class="feature__eyebrow">Target market</p>
           <h3 class="feature__title">Start where the right leaders already are</h3>
-          <p class="feature__text">The briefing pack names the target companies in three priority tiers. Sourcing starts with Modern's own network and respects your off-limits rules.</p>
+          <p class="feature__text">Target companies come in three priority tiers. Sourcing starts in Modern's network and respects your off-limits rules.</p>
         </div>
         <!-- Animated by target-market.js while the card is on screen. It is a deck of leaders
              from the market map: the front card shows one leader and gives way to the next.
              Without JavaScript and with reduced motion, the first leader stays. Elena Vasquez
              comes from the sample search in the project files; the other two are placeholders. -->
-        <div class="feature__media" aria-hidden="true" data-tm>
+        <div class="feature__card surface-dark"><div class="feature__media" aria-hidden="true" data-tm>
           <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Example: leaders from the market map, shown one at a time" font-family="Onest, system-ui, sans-serif" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <!-- The deck behind the front card -->
   <rect class="tm__back tm__back--far" x="112.5" y="108.5" width="415" height="148" rx="4" fill="#1f2e24" fill-opacity="0.6" stroke="#3a4a40" stroke-opacity="0.6"/>
@@ -230,14 +258,14 @@
     </g>
   </g>
 </svg>
-        </div>
+        </div></div>
       </article>
 
       <article class="feature" data-reveal>
         <div class="feature__body">
           <p class="feature__eyebrow">Evidence-based assessment</p>
           <h3 class="feature__title">Every score shows where it came from</h3>
-          <p class="feature__text">Our consultants interview each candidate with a guide tailored to their background. AI proposes scores backed by quotes from the interview, and the consultant confirms or changes every one.</p>
+          <p class="feature__text">AI proposes scores backed by quotes from the interview. A consultant confirms or changes every one.</p>
         </div>
         <!-- Animated by assessment.js, once each time the card comes on screen. It reads like a
              chat: a candidate with the score the AI proposed, then the consultant's note on what
@@ -245,7 +273,7 @@
              The markup is the final state: it is what shows with reduced motion and without
              JavaScript. Elena Vasquez, her 4.6 and her quote come from the sample search in the
              project files; Daniel Okafor and the other numbers are placeholders. -->
-        <div class="feature__media" aria-hidden="true" data-as>
+        <div class="feature__card surface-dark"><div class="feature__media" aria-hidden="true" data-as>
           <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Example: the consultant notes what changed in each candidate's score" font-family="Onest, system-ui, sans-serif" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <!-- Candidate 1: data-from is the score the AI proposed, data-to the one after the change -->
   <g class="as__card" data-from="4.4" data-to="4.6">
@@ -298,8 +326,10 @@
     <text x="547" y="314.2" font-size="12" font-weight="500" fill="#ffffff" text-anchor="middle">Consultant</text>
   </g>
 </svg>
-        </div>
+        </div></div>
       </article>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -329,7 +359,7 @@
       <div class="process__track" data-scroller-track role="region" aria-label="Search steps" tabindex="0">
         <!-- Each card has a background photo. The empty media area keeps the room above the
              text, where the photo shows; the modifier on the img sets how the photo is framed. -->
-        <article class="step-card step-card--photo">
+        <article class="step-card step-card--photo surface-dark">
           <img class="step-card__photo step-card__photo--brief" src="assets/process/brief.jpg" alt="" width="1200" height="1792" loading="lazy">
           <div class="step-card__media" aria-hidden="true"></div>
           <div class="step-card__body">
@@ -338,7 +368,7 @@
             <p class="step-card__text">An intake call, the job description and a briefing pack with the success profile and target companies. Nothing moves until you approve it.</p>
           </div>
         </article>
-        <article class="step-card step-card--photo">
+        <article class="step-card step-card--photo surface-dark">
           <img class="step-card__photo step-card__photo--source" src="assets/process/source.jpg" alt="" width="1200" height="800" loading="lazy">
           <div class="step-card__media" aria-hidden="true"></div>
           <div class="step-card__body">
@@ -347,7 +377,7 @@
             <p class="step-card__text">We map the market, starting with Modern's network, and approach the leaders who fit.</p>
           </div>
         </article>
-        <article class="step-card step-card--photo">
+        <article class="step-card step-card--photo surface-dark">
           <img class="step-card__photo step-card__photo--assess" src="assets/process/assess.jpg" alt="" width="1200" height="1264" loading="lazy">
           <div class="step-card__media" aria-hidden="true"></div>
           <div class="step-card__body">
@@ -356,7 +386,7 @@
             <p class="step-card__text">An initial screen and a technical assessment, both scored against the success profile. Our consultants decide who advances.</p>
           </div>
         </article>
-        <article class="step-card step-card--photo">
+        <article class="step-card step-card--photo surface-dark">
           <img class="step-card__photo step-card__photo--hire" src="assets/process/hire.jpg" alt="" width="1200" height="1264" loading="lazy">
           <div class="step-card__media" aria-hidden="true"></div>
           <div class="step-card__body">
@@ -378,7 +408,58 @@
     </div>
   </section>
 
-  <!-- 7. Partner insights carousel -->
+  <!-- 7. Case studies (added 02/12/2026 and reorganised the same day after the case-study
+       section of crosby.ai). Title on the left, "See all case studies" on the right and,
+       below, two cards side by side: the first dark and wider, the second light. A card
+       has the client's logo, like the reference (painted in the card's text colour by the
+       CSS, so the file can be the original, in full colour), one result in a sentence
+       where the reference has a quote (there is no client quote to use), two lines about
+       the client where it has a name and a role, and "Read case study". The content comes
+       from Modern's own case-study slide. The logo names the client since 02/12/2026, at
+       the request of Modern's team; the texts still describe it without the name, as on
+       the slide.
+       "Read case study" opens the case's own page (case-hospitality.html), with the
+       full content of the slide. Until 02/12/2026 the full case opened right here, below
+       the cards.
+       The second card is a placeholder until there is a second case: replace the
+       bracketed text (the logo goes in like the first card's, with its own
+       .client-logo modifier in styles.css, block 4), create its page from a copy of
+       case-hospitality.html and give its link an href to it, removing role and
+       aria-disabled. "See all case studies" has no destination yet, so it has no href.
+       Everything with data-reveal comes in on scroll (reveal.js). -->
+  <section id="case-studies" class="cases" aria-labelledby="cases-title">
+    <div class="cases__inner container">
+      <header class="cases__head" data-reveal>
+        <h2 class="cases__title" id="cases-title">Where a search with Modern can lead</h2>
+        <a class="cases__all btn btn--secondary btn--sm" role="link" aria-disabled="true">See all case studies
+          <svg class="cases__arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      </header>
+
+      <div class="cases__cards">
+        <article class="case-card surface-dark" data-reveal>
+          <p class="case-card__logo"><span class="client-logo client-logo--delaware-north"><img src="assets/cases/delaware-north-logo.svg" alt="Delaware North" width="180" height="61"></span></p>
+          <h3 class="case-card__statement" id="case-hospitality-summary">Four C-suite executives placed, and a succession process the executive team now owns.</h3>
+          <p class="case-card__client">
+            <strong>Global hospitality enterprise</strong>
+            <span>40,000+ employees</span>
+          </p>
+          <a class="case-card__btn btn btn--secondary btn--sm" href="case-hospitality.html" aria-describedby="case-hospitality-summary">Read case study</a>
+        </article>
+
+        <article class="case-card" data-reveal>
+          <p class="case-card__logo case-card__label">[CLIENT LOGO]</p>
+          <h3 class="case-card__statement">[CASE STUDY 2: the main result, in one sentence.]</h3>
+          <p class="case-card__client">
+            <strong>[CLIENT DESCRIPTION]</strong>
+            <span>[SIZE OR CONTEXT]</span>
+          </p>
+          <a class="case-card__btn btn btn--secondary btn--sm" role="link" aria-disabled="true">Read case study</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Partner insights carousel -->
   <section id="insights" class="testimonials" aria-label="Partner insights">
     <div class="testimonials__inner container">
       <!-- Quotes from Modern's partners, from the "Partner Insights" section of
@@ -433,7 +514,7 @@
     </div>
   </section>
 
-  <!-- 8. Leadership cards -->
+  <!-- 9. Leadership cards -->
   <section id="leadership" class="partners surface-dark">
     <div class="partners__inner container">
       <div class="partners__head">
@@ -446,28 +527,28 @@
       <!-- The first 4 members of modernexecutivesolutions.com/team, with photo, name and
            title as published there (22/11/2026). The name is in the text, so alt is empty. -->
       <div class="partners__grid">
-        <article class="partner-card">
+        <article class="partner-card surface-dark">
           <div class="partner-card__media" aria-hidden="true">
             <img src="assets/team/mark-oppenheimer.jpg" alt="" width="473" height="445" loading="lazy">
           </div>
           <h3 class="partner-card__name">Mark Oppenheimer</h3>
           <p class="partner-card__role">Founder &amp; CEO</p>
         </article>
-        <article class="partner-card">
+        <article class="partner-card surface-dark">
           <div class="partner-card__media" aria-hidden="true">
             <img src="assets/team/michelle-domanico.jpg" alt="" width="473" height="445" loading="lazy">
           </div>
           <h3 class="partner-card__name">Michelle Domanico</h3>
           <p class="partner-card__role">Co-Founder &amp; Board Member</p>
         </article>
-        <article class="partner-card">
+        <article class="partner-card surface-dark">
           <div class="partner-card__media" aria-hidden="true">
             <img src="assets/team/apostol-nikolov.jpg" alt="" width="525" height="588" loading="lazy">
           </div>
           <h3 class="partner-card__name">Apostol Nikolov</h3>
           <p class="partner-card__role">Chief Financial Officer</p>
         </article>
-        <article class="partner-card">
+        <article class="partner-card surface-dark">
           <div class="partner-card__media" aria-hidden="true">
             <img src="assets/team/mary-finley.jpg" alt="" width="525" height="558" loading="lazy">
           </div>
@@ -478,7 +559,7 @@
     </div>
   </section>
 
-  <!-- 9. New: how we use AI, and the final call to action. Reuses the network section
+  <!-- 10. New: how we use AI, and the final call to action. Reuses the network section
        layout (centered title and text) with the hero buttons. -->
   <section id="contact" class="network">
     <div class="network__inner container container--narrow">
@@ -493,7 +574,7 @@
 
 </main>
 
-<!-- 10. Footer -->
+<!-- 11. Footer -->
 <footer class="footer">
   <div class="footer__inner container">
     <div class="footer__top">
@@ -516,7 +597,7 @@
         <div class="footer__col">
           <p class="footer__col-title">Insights</p>
           <a href="#insights">Partner insights</a>
-          <a href="#">Case studies</a>
+          <a href="#case-studies">Case studies</a>
         </div>
         <div class="footer__col">
           <p class="footer__col-title">Company</p>

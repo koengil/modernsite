@@ -7,7 +7,9 @@
 //   que aparece no rótulo. Não representam escritórios nem pessoas reais da
 //   Modern; só Atlanta é a sede publicada.
 // - As cores vêm dos tokens da página (--fg, --bg e o verde médio
-//   --dark-line-strong), então o globo acompanha a paleta do tema.
+//   --dark-line-strong), então o globo acompanha a paleta do tema, inclusive
+//   quando a página troca de clara para escura com ele na tela (page-theme.js
+//   avisa com o evento surface:change).
 // - Gira devagar, só enquanto está na tela. Para quem pede movimento reduzido,
 //   fica parado, com uma ligação já desenhada.
 // Sem este arquivo, a área do globo mostra só o círculo de marcação.
@@ -53,6 +55,11 @@ const LINK_GROW = 900;
 const LINK_HOLD = 4300;
 const LINK_FADE = 500;
 const LINK_GAP = 700;
+
+// Quando a página troca de tema (page-theme.js), as cores mudam em 0,5s: o globo
+// relê as cores a cada quadro por este tempo, um pouco maior, e segue lendo
+// enquanto elas ainda estiverem mudando.
+const THEME_MS = 700;
 
 const toVector = (lat, lon) => {
   const phi = lat * RAD;
@@ -109,6 +116,17 @@ for (const host of document.querySelectorAll("[data-globe]")) {
     ctx.fillStyle = styles.getPropertyValue(name).trim() || fallback;
     const hex = /^#[0-9a-f]{6}$/i.test(ctx.fillStyle) ? ctx.fillStyle : fallback;
     return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ");
+  };
+
+  // As cores vêm dos tokens da superfície em que o globo está
+  const readColors = () => {
+    const styles = getComputedStyle(host);
+    colors = {
+      fg: readColor(styles, "--fg", "#18241c"),
+      bg: readColor(styles, "--bg", "#ffffff"),
+      // Verde médio da paleta, para o brilho e a sombra do disco
+      tint: readColor(styles, "--dark-line-strong", "#687b6f"),
+    };
   };
 
   // Projeção ortográfica: gira o globo em torno do eixo e inclina o polo.
@@ -320,13 +338,7 @@ for (const host of document.querySelectorAll("[data-globe]")) {
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(width * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const styles = getComputedStyle(host);
-    colors = {
-      fg: readColor(styles, "--fg", "#18241c"),
-      bg: readColor(styles, "--bg", "#ffffff"),
-      // Verde médio da paleta, para o brilho e a sombra do disco
-      tint: readColor(styles, "--dark-line-strong", "#687b6f"),
-    };
+    readColors();
     draw();
   };
 
@@ -334,11 +346,17 @@ for (const host of document.querySelectorAll("[data-globe]")) {
   let onScreen = false;
   let last = 0;
   let frame = 0;
+  let themeUntil = 0; // até quando as cores são relidas a cada quadro, durante a troca de tema da página
 
   const tick = (now) => {
     if (!running) return;
     elapsed += Math.min(now - last, 100);
     last = now;
+    if (now < themeUntil) {
+      const before = `${colors.fg}|${colors.bg}`;
+      readColors();
+      if (`${colors.fg}|${colors.bg}` !== before) themeUntil = now + THEME_MS; // ainda mudando: continua lendo
+    }
     draw();
     frame = requestAnimationFrame(tick);
   };
@@ -349,12 +367,22 @@ for (const host of document.querySelectorAll("[data-globe]")) {
     running = play;
     cancelAnimationFrame(frame);
     if (play) {
+      readColors(); // o tema pode ter mudado com o globo fora da tela
       last = performance.now();
       frame = requestAnimationFrame(tick);
     } else {
       draw();
     }
   };
+
+  // A página trocou de tema (page-theme.js): as cores mudam aos poucos, em 0,5s
+  window.addEventListener("surface:change", () => {
+    themeUntil = performance.now() + THEME_MS;
+    if (!running) {
+      readColors();
+      draw();
+    }
+  });
 
   new ResizeObserver(resize).observe(host);
   new IntersectionObserver(([entry]) => {

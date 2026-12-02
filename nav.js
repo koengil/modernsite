@@ -1,38 +1,33 @@
 // Navegação fixa (o layout está em styles.css, 5.1).
-// 1. Marca a barra com is-scrolled quando a página sai do topo: é o que faz
-//    aparecer o fundo desfocado.
-// 2. Troca a superfície da barra conforme a seção que está por baixo dela: se a
-//    linha do meio da barra cai sobre uma seção escura (.surface-dark), a barra
-//    fica com .surface-dark; senão perde a classe e usa as cores claras da página.
-// 3. Abre e fecha o menu nas telas com menos de 1024px, onde os links ficam
+// 1. Marca a barra com is-scrolled quando a página sai do topo: é o que faz ela
+//    se recolher no bloco escuro flutuante. De volta ao topo, a classe sai e a
+//    barra abre de novo, sem fundo, sobre o hero. Com data-nav-solid no HTML
+//    (página de estudo de caso, que não tem hero), a classe fica sempre.
+// 2. Abre e fecha o menu nas telas com menos de 1024px, onde os links ficam
 //    recolhidos atrás do botão de menu. O menu fecha ao escolher um link, com
 //    Esc, ao clicar fora da barra e quando a janela passa para a largura em que
 //    os links cabem na barra.
-// Sem este arquivo, a barra fica sempre escura, com o fundo desfocado à mostra,
-// e nas telas com menos de 1024px ela não fica fixa e os links aparecem todos.
+// A barra é sempre escura (.surface-dark no HTML). Até 02/12/2026 este arquivo
+// trocava a superfície dela conforme a seção por baixo; com o bloco escuro
+// flutuante isso deixou de existir.
+// Sem este arquivo, a barra fica o tempo todo no bloco escuro, e nas telas com
+// menos de 1024px ela não fica fixa e os links aparecem todos.
 
 {
   const bar = document.querySelector("[data-nav]");
 
   if (bar) {
-    const SCROLLED_PX = 8; // o vídeo do hero começa 8px abaixo da barra
-    const row = bar.querySelector(".nav__brand") || bar; // dá o meio da barra mesmo com o menu aberto
-    const darkAreas = [...document.querySelectorAll(".surface-dark")].filter((area) => !bar.contains(area)); // contains inclui a própria barra
+    const SCROLLED_PX = 8; // no topo a barra fica aberta e sem fundo, sobre o vídeo do hero
+
+    // Numa página sem hero por trás da barra (a de estudo de caso), o HTML traz
+    // data-nav-solid e a barra fica no bloco escuro o tempo todo
+    const solid = bar.hasAttribute("data-nav-solid");
 
     const update = () => {
-      bar.classList.toggle("is-scrolled", window.scrollY > SCROLLED_PX);
-
-      const rowBox = row.getBoundingClientRect();
-      const middle = rowBox.top + rowBox.height / 2;
-      const overDark = darkAreas.some((area) => {
-        const box = area.getBoundingClientRect();
-        return box.top <= middle && box.bottom > middle;
-      });
-      bar.classList.toggle("surface-dark", overDark);
+      bar.classList.toggle("is-scrolled", solid || window.scrollY > SCROLLED_PX);
     };
 
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
     window.addEventListener("load", update);
     update();
 

@@ -43,11 +43,25 @@
   --gutter: 24px;
   --tap: 44px; /* altura mínima de um alvo de toque */
   --nav-h: 68px; /* altura da barra de navegação fixa: 44px de conteúdo + 12px acima e abaixo */
+  --hero-inset: 12px; /* margem que a mídia do hero ganha quando a página rola (5.2) */
+  --hero-radius: var(--radius-card); /* cantos da mídia do hero recolhida */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --hero-inset: 16px;
+  }
 }
 
 @media (min-width: 1024px) {
   :root {
     --nav-h: 80px; /* logo de 48px + 16px acima e abaixo */
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --hero-inset: 32px;
   }
 }
 
@@ -66,6 +80,7 @@
   --line-card: var(--neutral-200);    /* borda de cards */
   --cta-bg: var(--neutral-900);
   --cta-fg: var(--neutral-0);
+  --bg-page: var(--bg); /* o fundo claro da página, também dentro de .surface-dark, que não o redefine */
 }
 
 .surface-dark {
@@ -82,6 +97,61 @@
 
   background: var(--bg);
   color: var(--fg);
+}
+
+/* Fade entre seções claras e escuras (page-theme.js; a referência é crosby.ai).
+   Com o script, as seções de <main> deixam de ter cor própria: quem tem a
+   superfície é <main>, que fica clara ou escura conforme a seção que ocupa o
+   meio da janela (o script põe e tira .surface-dark nele). Na troca, a página
+   visível inteira passa de uma cor à outra em 0,5s, fundo e texto juntos.
+   Para isso os tokens de superfície são registrados como cores: assim o
+   navegador consegue animá-los, e tudo o que usa var(--bg), var(--fg) etc.
+   acompanha, sem uma transição em cada elemento. Onde @property não existe, a
+   troca é seca. Um card que tem .surface-dark no HTML (os painéis dos mocks, os
+   cards com foto) fixa os próprios tokens e não muda com a página.
+   Até 767px o header entra no mesmo esquema; a partir de 768px ele é o vídeo
+   do hero e fica sempre escuro. Sem o script, e para quem pede movimento
+   reduzido, cada seção mantém a própria cor, com a emenda seca. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+@property --bg-raised { syntax: "<color>"; inherits: true; initial-value: #f5f5f5; }
+@property --fg { syntax: "<color>"; inherits: true; initial-value: #171717; }
+@property --fg-muted { syntax: "<color>"; inherits: true; initial-value: #5c5c5c; }
+@property --fg-subtle { syntax: "<color>"; inherits: true; initial-value: #5c5c5c; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #e5e5e5; }
+@property --line-control { syntax: "<color>"; inherits: true; initial-value: #a3a3a3; }
+@property --line-card { syntax: "<color>"; inherits: true; initial-value: #e5e5e5; }
+@property --cta-bg { syntax: "<color>"; inherits: true; initial-value: #171717; }
+@property --cta-fg { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+
+:root {
+  --theme-time: 500ms; /* duração do fade, a mesma da referência */
+}
+
+.page-fade main {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+@media (max-width: 767px) {
+  .page-fade .page-header {
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+}
+
+.page-fade main,
+.page-fade .page-header {
+  transition:
+    --bg var(--theme-time) ease,
+    --bg-raised var(--theme-time) ease,
+    --fg var(--theme-time) ease,
+    --fg-muted var(--theme-time) ease,
+    --fg-subtle var(--theme-time) ease,
+    --line var(--theme-time) ease,
+    --line-control var(--theme-time) ease,
+    --line-card var(--theme-time) ease,
+    --cta-bg var(--theme-time) ease,
+    --cta-fg var(--theme-time) ease;
 }
 
 /* 3. Base -------------------------------------------------------------------- */
@@ -166,6 +236,82 @@ a:hover {
   filter: none;
 }
 
+/* Logo de cliente em uma cor só (linha de clientes do hero, 5.2, e cards de
+   caso, 5.5c). O arquivo pode ser o logo como o cliente o publica, em cores ou
+   em preto: aqui ele aparece na cor do texto de onde está (branco nas
+   superfícies escuras, o escuro da marca nas claras), para seguir a paleta do
+   site. O arquivo vira a máscara de um bloco pintado com currentColor, e a
+   imagem fica invisível, só para dar o tamanho e o texto alternativo (o mesmo
+   esquema do logo da navegação, 5.1). Sem suporte a máscara, a imagem aparece
+   em preto ou em branco, por filtro.
+   Cada cliente tem um modificador com o endereço do arquivo e, se precisar, um
+   ajuste de tamanho (--client-logo-scale): com a mesma altura, um logo que é só
+   o nome parece muito maior que um que tem símbolo e nome, e o ajuste iguala o
+   peso deles lado a lado. A altura base vem de --client-logo-h, que quem usa
+   define; a largura acompanha a proporção da imagem. */
+.client-logo {
+  display: block;
+  flex: none;
+  height: calc(var(--client-logo-h, 32px) * var(--client-logo-scale, 1));
+}
+
+.client-logo img {
+  display: block;
+  width: auto;
+  height: 100%;
+  filter: brightness(0);
+}
+
+.surface-dark .client-logo img {
+  filter: brightness(0) invert(1);
+}
+
+@supports (mask-image: url("x.png")) or (-webkit-mask-image: url("x.png")) {
+  .client-logo[class*="client-logo--"] {
+    background-color: currentColor;
+    -webkit-mask: var(--client-logo) center / contain no-repeat;
+    mask: var(--client-logo) center / contain no-repeat;
+  }
+
+  .client-logo[class*="client-logo--"] img {
+    opacity: 0;
+  }
+}
+
+.client-logo--barclays {
+  --client-logo: url("assets/clients/barclays.png");
+}
+
+.client-logo--delaware-north {
+  --client-logo: url("assets/cases/delaware-north-logo.svg");
+}
+
+.client-logo--humana {
+  --client-logo: url("assets/clients/humana.png");
+}
+
+.client-logo--kraft-heinz {
+  --client-logo: url("assets/clients/kraft-heinz.png");
+}
+
+.client-logo--mastercard {
+  --client-logo: url("assets/clients/mastercard.png");
+}
+
+/* O logo da própria Modern, ao lado do logo do cliente no banner da página de
+   estudo de caso (5.5d) */
+.client-logo--modern {
+  --client-logo: url("assets/brand/modern-executive-solutions-logo-white.png");
+}
+
+.client-logo--paypal {
+  --client-logo: url("assets/clients/paypal.png");
+}
+
+.client-logo--ups {
+  --client-logo: url("assets/clients/ups.png");
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -197,10 +343,10 @@ a:hover {
 
 /* A barra (.site-nav) fica fixa no topo da janela e acompanha a página inteira.
    Com a página parada no topo ela não tem fundo próprio: fica sobre o escuro do
-   header. Quando a página rola, ganha o escuro da superfície com transparência
-   e o desfoque do que passa por baixo, com a borda de baixo se apagando em
-   degradê. O header reserva a altura dela (--nav-h), e as âncoras param abaixo
-   dela (scroll-padding-top, no bloco 3).
+   header. Quando a página rola, ela se recolhe num bloco escuro flutuante (ver
+   abaixo). Até 767px o header reserva a altura dela (--nav-h); a partir de 768px
+   o vídeo do hero passa por trás dela (5.2). As âncoras param abaixo dela
+   (scroll-padding-top, no bloco 3).
    Até 1023px os links não cabem numa linha: ficam recolhidos atrás do botão de
    menu, que depende de JavaScript (nav.js). */
 
@@ -208,84 +354,45 @@ a:hover {
   padding-top: var(--nav-h);
 }
 
-/* A barra troca de superfície conforme a seção que passa por baixo dela. Ela
-   nasce com .surface-dark, como o header; sobre uma seção clara, nav.js tira a
-   classe e a barra passa a usar as cores claras da página: fundo branco
-   translúcido, com o logo, os links e o botão no escuro da marca. As cores vêm
-   todas dos tokens da superfície, então aqui só entram a cor do texto e as
-   transições. O fundo de .surface-dark é anulado: o da barra é o ::before. */
+/* A partir de 768px o hero cobre o header inteiro e o fundo dele é o claro da
+   página (5.2). O header usa o mesmo claro, para o escuro não aparecer como uma
+   linha fina na emenda com a seção seguinte em telas com escala fracionada. */
+@media (min-width: 768px) {
+  .page-header {
+    padding-top: 0;
+    background: var(--bg-page);
+  }
+}
+
+/* A barra é sempre escura (.surface-dark no HTML), com logo, links e botão
+   claros. Com a página parada no topo ela não tem fundo: fica sobre o hero.
+   Quando a página rola (.is-scrolled, posta por nav.js), ela se recolhe, como a
+   barra de ondo.finance: vira um bloco flutuante (.nav), afastado do topo e das
+   laterais, mais estreito e mais baixo, com fundo escuro, uma linha de contorno,
+   sombra e os cantos do projeto. O bloco também aparece com o menu aberto e,
+   sem JavaScript, o tempo todo. A passagem leva 450ms, na curva do recolhimento
+   do hero (5.2).
+   Até 1023px o afastamento das laterais (12px) mais o recuo interno (12px) dão
+   os 24px da margem da página: o logo e o botão de menu não saem do lugar, só
+   o fundo aparece. A partir de 1024px o bloco tem no máximo 1000px de largura
+   (o conteúdo da barra aberta tem 1200px) e o logo diminui de 48 para 36px.
+   .site-nav não recebe cliques: só o bloco recebe, para as faixas ao lado dele
+   não taparem o que está por baixo. O fundo de .surface-dark é anulado. */
 .site-nav {
+  --nav-time: 450ms;
+  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
+  padding: 0;
   background: none;
   color: var(--fg);
-  transition: color 200ms ease;
+  pointer-events: none;
+  transition: padding var(--nav-time) var(--nav-ease);
 }
 
 .nav .btn--primary {
   transition: background-color 200ms ease, color 200ms ease, transform 90ms;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-nav,
-  .nav .btn--primary {
-    transition: none;
-  }
-}
-
-/* O fundo fica num pseudo-elemento que passa 48px da barra, para a borda de baixo
-   poder se apagar aos poucos sem apagar o logo e os links: a máscara começa a
-   sumir 16px antes do fim da barra e termina 48px depois dele, numa curva suave.
-   Como essa sobra cobriria o topo do hero com a página parada, o fundo só aparece
-   depois que a página rola (.is-scrolled, posta por nav.js) ou com o menu aberto. */
-.site-nav::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 -48px;
-  z-index: -1;
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 calc(100% - 64px),
-    rgb(0 0 0 / 0.84) calc(100% - 48px),
-    rgb(0 0 0 / 0.5) calc(100% - 32px),
-    rgb(0 0 0 / 0.16) calc(100% - 16px),
-    transparent
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 calc(100% - 64px),
-    rgb(0 0 0 / 0.84) calc(100% - 48px),
-    rgb(0 0 0 / 0.5) calc(100% - 32px),
-    rgb(0 0 0 / 0.16) calc(100% - 16px),
-    transparent
-  );
-  opacity: 0;
-  transition: opacity 200ms ease, background-color 200ms ease;
-  pointer-events: none;
-}
-
-.site-nav.is-scrolled::before,
-.site-nav.is-open::before,
-html:not(.js) .site-nav::before {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-nav::before {
-    transition: none;
-  }
-}
-
-/* Sem suporte a desfoque, o fundo fica quase sólido para o texto não se misturar
-   com o que passa por baixo */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-nav::before {
-    background: color-mix(in srgb, var(--bg) 94%, transparent);
-  }
 }
 
 .nav {
@@ -295,11 +402,46 @@ html:not(.js) .site-nav::before {
   justify-content: space-between;
   gap: 12px;
   padding-block: 12px;
+  border-radius: var(--radius-card);
+  pointer-events: auto;
+  transition:
+    max-width var(--nav-time) var(--nav-ease),
+    padding var(--nav-time) var(--nav-ease),
+    background-color var(--nav-time) ease,
+    box-shadow var(--nav-time) ease;
+}
+
+.site-nav.is-scrolled,
+.site-nav.is-open {
+  padding: 8px 12px 0;
+}
+
+.site-nav.is-scrolled .nav,
+.site-nav.is-open .nav {
+  padding: 8px 12px;
+}
+
+/* O contorno é uma sombra interna, para não mexer no tamanho do bloco */
+.site-nav.is-scrolled .nav,
+.site-nav.is-open .nav,
+html:not(.js) .site-nav .nav {
+  background: var(--bg-raised);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 16px 32px -20px color-mix(in srgb, var(--bg) 60%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav,
+  .nav,
+  .nav .brand__logo,
+  .nav .btn--primary {
+    transition: none;
+  }
 }
 
 .nav__brand,
-.nav__links a,
-.nav__login {
+.nav__links a {
   display: flex;
   align-items: center;
   min-height: var(--tap);
@@ -316,13 +458,13 @@ html:not(.js) .site-nav::before {
 
 .nav .brand__logo {
   height: var(--logo-h);
+  transition: height var(--nav-time) var(--nav-ease);
 }
 
-/* Na barra o logo acompanha a cor do texto (branco sobre as seções escuras, o
-   escuro da marca sobre as claras): o PNG vira a máscara de um bloco pintado com
-   a cor do texto, e a imagem fica invisível, só para dar o tamanho e o texto
-   alternativo. Sem suporte a máscara, a imagem aparece, com o filtro de
-   .brand__logo escurecendo-a nas superfícies claras. */
+/* Na barra o logo é pintado com a cor do texto (branco, porque a barra é sempre
+   escura): o PNG vira a máscara de um bloco pintado com essa cor, e a imagem
+   fica invisível, só para dar o tamanho e o texto alternativo. Sem suporte a
+   máscara, a imagem aparece como é, branca. */
 @supports (mask-image: url("x.png")) or (-webkit-mask-image: url("x.png")) {
   .nav__logo {
     display: block;
@@ -348,10 +490,6 @@ html:not(.js) .site-nav::before {
   align-items: center;
   gap: 8px 16px;
   font-size: var(--fs-small);
-}
-
-.nav__login {
-  padding-inline: 8px;
 }
 
 /* Botão de menu: duas linhas que viram um X quando o menu está aberto */
@@ -421,8 +559,9 @@ html:not(.js) .site-nav::before {
     background: var(--bg);
   }
 
-  html:not(.js) .site-nav::before {
-    content: none;
+  html:not(.js) .site-nav .nav {
+    background: none;
+    box-shadow: none;
   }
 
   /* Com JavaScript: logo à esquerda; à direita, as ações e o botão de menu.
@@ -445,8 +584,9 @@ html:not(.js) .site-nav::before {
     flex-wrap: nowrap;
     gap: 0;
     box-sizing: border-box;
-    max-height: calc(100vh - var(--nav-h));
-    max-height: calc(100dvh - var(--nav-h));
+    /* A altura da janela menos a barra e 16px, para o bloco não encostar embaixo */
+    max-height: calc(100vh - var(--nav-h) - 16px);
+    max-height: calc(100dvh - var(--nav-h) - 16px);
     overflow-y: auto;
     padding-block: 8px;
     border-top: 1px solid var(--line);
@@ -459,19 +599,6 @@ html:not(.js) .site-nav::before {
 
   .js .site-nav.is-open .nav__links {
     display: flex;
-  }
-
-  /* Com o menu aberto o fundo fica mais fechado, para os links se lerem bem
-     sobre qualquer seção */
-  .js .site-nav.is-open::before {
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
-  }
-}
-
-/* "Contact" e o botão levam ao mesmo lugar: em telas estreitas fica só o botão */
-@media (max-width: 639px) {
-  .js .nav__login {
-    display: none;
   }
 }
 
@@ -492,17 +619,44 @@ html:not(.js) .site-nav::before {
     gap: 16px 32px;
     padding-block: 16px;
   }
+
+  /* Recolhida: 12px do topo, 60px de altura e no máximo 1000px de largura (976px
+     de conteúdo mais o recuo interno). O botão fica a 8px da borda do bloco. */
+  .site-nav.is-scrolled,
+  html:not(.js) .site-nav {
+    padding: 12px 16px 0;
+  }
+
+  .site-nav.is-scrolled .nav,
+  html:not(.js) .site-nav .nav {
+    --logo-h: 36px;
+    max-width: 976px;
+    padding: 8px 8px 8px 16px;
+  }
 }
 
 /* 5.2 Hero */
 /* .hero__media é a mídia de fundo (um vídeo, com o primeiro quadro como poster;
    quem dá o play é hero-video.js). Ela vai de uma borda à outra da janela, sem
    moldura. Até 767px o texto vem antes e a mídia ocupa um bloco próprio; a
-   partir de 768px .hero__frame envolve os dois e o texto fica sobre a mídia,
-   alinhado com a navegação. */
+   partir de 768px o hero ocupa a janela inteira (100svh): .hero__frame envolve
+   os dois, a mídia passa por trás da navegação e o texto fica sobre ela,
+   alinhado com a navegação.
+   Quando a página rola, a mídia se recolhe (hero-collapse.js põe .is-collapsed
+   no hero): ganha uma margem de --hero-inset e os cantos de --hero-radius, em 1s.
+   A partir de 768px aparece em volta o branco da página (o fundo de
+   .hero__frame); abaixo disso, o escuro do header, onde está o texto. De volta
+   ao topo, ela abre de novo. A referência do efeito é o hero de lassie.ai, de onde
+   vêm a duração e a curva. */
 
 .hero {
   padding-top: 8px;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-top: 0;
+  }
 }
 
 .hero__frame {
@@ -511,12 +665,14 @@ html:not(.js) .site-nav::before {
   gap: 40px;
 }
 
+/* Texto e botões centralizados, em todas as larguras, como no hero da referência */
 .hero__content {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 24px;
   padding: 32px var(--gutter) 0;
+  text-align: center;
 }
 
 .hero__media {
@@ -526,6 +682,12 @@ html:not(.js) .site-nav::before {
   height: 400px;
   overflow: hidden;
   background: var(--bg-raised);
+  clip-path: inset(0 round 0);
+  transition: clip-path 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero.is-collapsed .hero__media {
+  clip-path: inset(var(--hero-inset) round var(--hero-radius));
 }
 
 /* No vídeo os rostos ficam na metade de cima e as pessoas vão para a direita
@@ -543,15 +705,21 @@ html:not(.js) .site-nav::before {
   .hero__frame {
     position: relative;
     flex-direction: row;
-    align-items: center;
-    /* Até 1920px de largura a altura para em 710px; em telas mais largas ela
-       volta a crescer (32% da largura), para o vídeo não virar uma tira e o
-       corte não chegar aos rostos. */
-    min-height: clamp(448px, 46vw, max(710px, 32vw));
+    align-items: stretch; /* o texto ocupa a altura toda, para a linha de clientes ir até embaixo */
+    /* A altura da janela. O fundo é o claro da página: é o que aparece em volta
+       da mídia recolhida, como na referência. */
+    min-height: 100vh;
+    min-height: 100svh;
     overflow: hidden;
-    background: var(--bg-raised);
+    background: var(--bg-page);
   }
 
+  /* Título, subtítulo e botões juntos, no meio da janela, e a linha de clientes
+     embaixo, como no hero de crosby.ai. As margens automáticas do título e da
+     linha de clientes dividem a sobra de altura em duas partes iguais, uma
+     acima do título e outra entre os botões e os clientes; em janelas baixas
+     elas somem e nada se sobrepõe. A linha de clientes fica 32px acima da
+     borda da mídia recolhida. */
   .hero__content {
     position: relative;
     z-index: 1;
@@ -559,34 +727,82 @@ html:not(.js) .site-nav::before {
     min-width: 0;
     max-width: var(--container);
     margin-inline: auto;
-    padding: 48px var(--gutter);
+    padding: calc(var(--nav-h) + 32px) var(--gutter) calc(var(--hero-inset) + 32px);
+  }
+
+  .hero__content > .hero__title,
+  .hero__content > .hero__clients {
+    margin-top: auto;
   }
 
   .hero__media {
+    /* Meia largura da elipse escura atrás do texto: 56% da mídia, e nunca menos
+       de 720px, para cobrir o título nas janelas estreitas. Vai em variável
+       porque o tamanho de um degradê radial não aceita max() com % e px. */
+    --hero-scrim-w: 720px;
     position: absolute;
     inset: 0;
     height: auto;
     background: none;
   }
 
-  /* Com vídeo ou imagem, escurece o lado do texto para manter a leitura. O
-     escuro segura até o fim da coluna de texto (no máximo 60% da largura) e some
-     à direita, onde a mídia aparece limpa. No vídeo a câmera se move e as pessoas
-     passam por trás do texto, então o escuro é forte: medido em 23/11/2026 em 25
-     quadros do vídeo atual, de 768 a 1920px, o contraste mínimo é de 7:1 no
-     título e 5:1 no subtítulo. Medir de novo se a mídia mudar. */
+  @media (min-width: 1286px) {
+    .hero__media {
+      --hero-scrim-w: 56%;
+    }
+  }
+
+  /* Com vídeo ou imagem, escurece a mídia para manter a leitura do texto, que
+     fica no centro. São quatro camadas, de baixo para cima: um escuro leve na
+     mídia inteira; uma elipse mais escura no centro, do tamanho do bloco de
+     texto, que some em direção às bordas, onde a mídia aparece mais limpa; um
+     escuro que sobe da base, atrás da linha de clientes, e some a 260px dela; e
+     um que desce do topo e some pouco abaixo da barra de navegação, para os
+     links se lerem com a página parada no topo. No vídeo a câmera se move e as
+     pessoas passam por trás do texto e dos logos: o contraste mínimo foi medido
+     em 02/12/2026 em 12 quadros do vídeo atual (os valores estão no
+     HANDOFF.md). Medir de novo se a mídia mudar. */
   .hero__media:has(> video, > img)::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--bg) 88%, transparent) 0%,
-      color-mix(in srgb, var(--bg) 82%, transparent) 36%,
-      color-mix(in srgb, var(--bg) 70%, transparent) 56%,
-      color-mix(in srgb, var(--bg) 30%, transparent) 70%,
-      transparent 86%
-    );
+    background:
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--bg) 72%, transparent) 0,
+        color-mix(in srgb, var(--bg) 48%, transparent) var(--nav-h),
+        transparent calc(var(--nav-h) * 2.25)
+      ),
+      linear-gradient(
+        to top,
+        color-mix(in srgb, var(--bg) 60%, transparent) 0,
+        color-mix(in srgb, var(--bg) 50%, transparent) 110px,
+        transparent 260px
+      ),
+      radial-gradient(
+        ellipse var(--hero-scrim-w) 52% at 50% 48%,
+        color-mix(in srgb, var(--bg) 56%, transparent) 0,
+        color-mix(in srgb, var(--bg) 56%, transparent) 55%,
+        transparent 100%
+      ),
+      linear-gradient(
+        color-mix(in srgb, var(--bg) 36%, transparent),
+        color-mix(in srgb, var(--bg) 36%, transparent)
+      );
+  }
+
+  /* O botão secundário fica sobre o vídeo: ganha um fundo escuro translúcido,
+     com desfoque, para o texto dele se ler sobre qualquer quadro */
+  .hero .btn--secondary {
+    background: color-mix(in srgb, var(--bg) 55%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__media {
+    transition: none;
   }
 }
 
@@ -603,41 +819,103 @@ html:not(.js) .site-nav::before {
   color: var(--fg-muted);
 }
 
-/* Sobre a mídia, o texto fica na metade esquerda, onde o escuro é forte; a
-   metade direita fica para a imagem. */
+/* Sobre a mídia, o título pode ser mais largo, para quebrar em duas linhas, e o
+   subtítulo fica mais estreito que ele */
 @media (min-width: 768px) {
   .hero__title {
-    max-width: min(760px, 60%);
+    max-width: 900px;
   }
 
   .hero__lead {
-    max-width: min(560px, 54%);
+    max-width: 620px;
   }
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
   margin-top: 8px;
 }
 
+/* Linha de clientes, na base do hero, como no hero de crosby.ai: seis logos em
+   uma cor só, a do texto (.client-logo, bloco 4), sem título à vista (o nome da
+   lista vai em aria-label). Até 767px ficam em duas linhas de três, depois dos
+   botões; a partir de 768px, numa linha só, espalhados pela largura do
+   conteúdo. Os ajustes de tamanho por logo igualam o peso deles lado a lado. */
+.hero__clients {
+  --client-logo-h: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 28px 16px;
+  width: 100%;
+  max-width: 360px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__clients .client-logo--barclays {
+  --client-logo-scale: 1.1;
+}
+
+.hero__clients .client-logo--humana {
+  --client-logo-scale: 0.8;
+}
+
+.hero__clients .client-logo--kraft-heinz {
+  --client-logo-scale: 1.25;
+}
+
+.hero__clients .client-logo--mastercard {
+  --client-logo-scale: 1.7;
+}
+
+.hero__clients .client-logo--ups {
+  --client-logo-scale: 1.6;
+}
+
+@media (min-width: 768px) {
+  .hero__clients {
+    --client-logo-h: 24px;
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: none;
+    padding-top: 24px; /* com o intervalo do bloco, pelo menos 48px entre os botões e os clientes */
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__clients {
+    --client-logo-h: 28px;
+  }
+}
+
 /* 5.4 Como a plataforma trabalha */
 
-/* Cada bloco tem o texto (.feature__body) e a área reservada para o mock de
-   produto (.feature__media). Até 1023px o mock vem em cima do texto. A partir
-   de 1024px ficam lado a lado, com as medidas da referência: mock de 400px de
-   altura à direita, texto encostado embaixo e 64px acima e abaixo da faixa. */
+/* A seção é clara. Cada bloco tem o texto (.feature__body) e o painel do mock
+   de produto (.feature__card), que é escuro: leva .surface-dark no HTML, porque
+   os mocks foram desenhados para fundo escuro. Dentro do painel, o mock
+   (.feature__media) fica no centro e não passa do tamanho em que foi desenhado
+   (640×400px), por maior que o painel seja. Até 1023px o painel vem em cima do
+   texto. A partir de 1024px ficam lado a lado: painel de 400px de altura à
+   direita, texto encostado embaixo e 64px acima e abaixo da faixa. */
 
+/* O título fica centralizado, com um respiro grande acima dele e até 104px entre
+   ele e os cards. O respiro de cima acompanha a largura da janela na proporção
+   da referência (lassie.ai): 270px em 1440px, até 360px em 1920px. */
 .solutions__inner {
-  display: flex;
-  flex-direction: column;
-  padding-block: 104px 88px;
+  padding-block: clamp(104px, 18.75vw, 360px) 88px;
 }
 
 .solutions__title {
-  max-width: 520px;
-  margin-bottom: 48px;
+  max-width: 760px;
+  margin: 0 auto clamp(48px, 7vw, 104px);
+  text-align: center;
   font-size: clamp(28px, 3.4vw, 44px);
   line-height: 1.1;
   letter-spacing: -0.01em;
@@ -675,7 +953,7 @@ html:not(.js) .site-nav::before {
   max-width: 520px;
 }
 
-.feature__media {
+.feature__card {
   order: -1;
   display: flex;
   align-items: center;
@@ -686,6 +964,20 @@ html:not(.js) .site-nav::before {
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background: var(--bg-raised);
+}
+
+/* O mock ocupa o painel até o tamanho em que foi desenhado e para aí */
+.feature__media {
+  --mock-w: 640px;
+  --mock-h: 400px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: var(--mock-w);
+  height: 100%;
+  max-height: var(--mock-h);
 }
 
 .feature__media > img,
@@ -707,10 +999,6 @@ html:not(.js) .site-nav::before {
     padding-bottom: 176px;
   }
 
-  .solutions__title {
-    margin-bottom: 72px;
-  }
-
   .feature {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 55.5%);
@@ -719,20 +1007,190 @@ html:not(.js) .site-nav::before {
     padding-block: 64px;
   }
 
-  .feature__media {
+  .feature__card {
     order: 0;
     height: 400px;
   }
 }
 
-/* Entrada ao rolar: o texto e o mock de cada bloco começam 48px abaixo e
+/* Pilha fixa (stack.js põe .is-stacked em .stack a partir de 768px de largura e
+   600px de altura, quando o palco cabe na janela e para quem aceita movimento).
+   Os três blocos ocupam o mesmo lugar e o palco (.stack__stage) fica parado no
+   meio da janela enquanto a página rola pela altura de .stack, que o script
+   define. O palco usa a largura toda da janela e o card é o maior que cabe
+   (--stack-card-w, na proporção 8:5, até 880px, ou até 1080px a partir de
+   1440px de largura), como na referência:
+   - de 768 a 1023px, o texto fica acima do card, em duas colunas;
+   - de 1024 a 1439px, o texto fica numa coluna de 240px à esquerda do card;
+   - a partir de 1440px, o card fica no centro e o texto ao lado dele, alternando
+     de lado a cada bloco (esquerda, direita, esquerda).
+   Os painéis ficam um sobre o outro, como um baralho: os de trás menores e
+   mais baixos, com a borda de baixo à mostra. O mock de cada um continua no
+   tamanho em que foi desenhado, no centro do painel. A cada passo de rolagem o card da
+   frente sai por cima, o seguinte vem para a frente e o texto troca. Posição,
+   escala e opacidade vêm do script, em estilos inline; aqui ficam o layout e a
+   aparência. A referência é a segunda seção de lassie.ai. */
+/* Largura do card: a que cabe na largura e na altura da janela. Os 320px são o
+   texto acima do card (cerca de 200px), o intervalo, as bordas dos cards de
+   trás e uma folga; com o texto ao lado, bastam 136px. */
+.stack.is-stacked {
+  --stack-card-w: min(100%, 880px, (100svh - var(--nav-h) - 320px) * 1.6);
+
+  position: relative;
+}
+
+.stack.is-stacked .stack__stage {
+  position: sticky;
+  top: var(--stack-top, var(--nav-h));
+  display: grid;
+  justify-items: center;
+  max-width: none;
+  padding-bottom: 56px; /* onde aparecem as bordas dos cards de trás */
+}
+
+/* Os blocos se cobrem: só o texto do bloco da frente recebe cliques. O card
+   fica encostado embaixo, para os três coincidirem, e o texto logo acima dele. */
+.stack.is-stacked .feature {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 28px;
+  width: var(--stack-card-w);
+  padding-block: 0;
+  pointer-events: none;
+}
+
+/* Texto acima do card: rótulo e título à esquerda, parágrafo e link à direita */
+.stack.is-stacked .feature__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr; /* a sobra de altura do parágrafo vai para a linha do título, não para a do rótulo */
+  gap: 12px 32px;
+  max-width: none;
+}
+
+.stack.is-stacked .feature__eyebrow,
+.stack.is-stacked .feature__title {
+  grid-column: 1;
+}
+
+.stack.is-stacked .feature__text {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.stack.is-stacked .feature__cta {
+  grid-column: 2;
+  justify-self: start;
+}
+
+@media (min-width: 1024px) {
+  .stack.is-stacked {
+    --stack-card-w: min(100% - 272px, 880px, (100svh - var(--nav-h) - 136px) * 1.6);
+  }
+
+  .stack.is-stacked .feature {
+    display: grid;
+    grid-template-columns: 240px var(--stack-card-w);
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    width: 100%;
+  }
+
+  .stack.is-stacked .feature__body {
+    display: flex;
+  }
+
+  .stack.is-stacked .feature__title {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .stack.is-stacked {
+    --stack-card-w: min(100vw - 608px, 1080px, (100svh - var(--nav-h) - 136px) * 1.6);
+  }
+
+  .stack.is-stacked .feature {
+    grid-template-columns: 240px var(--stack-card-w) 240px;
+    gap: 28px;
+  }
+
+  .stack.is-stacked .feature__card {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .stack.is-stacked .feature__body {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .stack.is-stacked .feature:nth-child(even) .feature__body {
+    grid-column: 3;
+  }
+}
+
+.stack.is-stacked .feature:nth-child(1) {
+  z-index: 3;
+}
+
+.stack.is-stacked .feature:nth-child(2) {
+  z-index: 2;
+}
+
+.stack.is-stacked .feature:nth-child(3) {
+  z-index: 1;
+}
+
+.stack.is-stacked .feature::before {
+  content: none;
+}
+
+.stack.is-stacked .feature.is-front .feature__body {
+  pointer-events: auto;
+}
+
+/* O texto não usa a entrada ao rolar: o script o move junto com a rolagem */
+.js .stack.is-stacked .feature__body {
+  transition: none;
+  will-change: transform, opacity;
+}
+
+/* O painel na pilha: a largura vem do bloco e a altura, da proporção 8:5. A
+   sombra, na cor do próprio painel, separa o da frente dos de trás. */
+.stack.is-stacked .feature__card {
+  order: 0; /* com o texto acima do painel, ele vem depois do texto */
+  flex: none;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--bg) 60%, transparent);
+  will-change: transform;
+}
+
+/* O mock tem a mesma proporção do painel, então a largura basta para ele caber */
+.stack.is-stacked .feature__media {
+  width: min(100%, var(--mock-w));
+  height: auto;
+  aspect-ratio: 8 / 5;
+}
+
+/* O painel não usa a entrada ao rolar: o script o move junto com a rolagem */
+.js .stack.is-stacked .feature__card {
+  opacity: 1;
+  transition: none;
+}
+
+/* Entrada ao rolar: o texto e o painel de cada bloco começam 48px abaixo e
    transparentes, e sobem para o lugar quando o bloco entra na tela (reveal.js põe
    .is-revealed, uma vez só). O segundo na ordem de leitura entra 120ms depois: o
-   texto no celular, onde o mock vem em cima; o mock no desktop. Só vale com
+   texto no celular, onde o painel vem em cima; o painel no desktop. Só vale com
    JavaScript, e não vale para quem pede movimento reduzido. */
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] .feature__body,
-  .js [data-reveal] .feature__media {
+  .js [data-reveal] .feature__card {
     opacity: 0;
     transform: translateY(48px);
     transition:
@@ -745,7 +1203,7 @@ html:not(.js) .site-nav::before {
   }
 
   .js [data-reveal].is-revealed .feature__body,
-  .js [data-reveal].is-revealed .feature__media {
+  .js [data-reveal].is-revealed .feature__card {
     opacity: 1;
     transform: none;
   }
@@ -755,7 +1213,7 @@ html:not(.js) .site-nav::before {
       transition-delay: 0ms;
     }
 
-    .js [data-reveal] .feature__media {
+    .js [data-reveal] .feature__card {
       transition-delay: 120ms;
     }
   }
@@ -794,25 +1252,13 @@ html:not(.js) .site-nav::before {
   transform-origin: 0 50%;
 }
 
-/* Os três mocks animados ficam direto sobre o fundo da seção, sem o painel com
-   borda que .feature__media tem por padrão. */
-.feature__media[data-sp],
-.feature__media[data-tm],
-.feature__media[data-as] {
-  border: 0;
-  background: none;
-}
-
-/* Estes cards têm entrada própria, então não usam a entrada ao rolar que
-   .feature__media tem por padrão: ficam invisíveis até o script de cada um
-   marcar .is-ready, no disparo. */
+/* Os três mocks animados têm entrada própria: dentro do painel, ficam
+   invisíveis até o script de cada um marcar .is-ready, no disparo. */
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] .feature__media[data-sp],
   .js [data-reveal] .feature__media[data-tm],
   .js [data-reveal] .feature__media[data-as] {
     opacity: 0;
-    transform: none;
-    transition: none;
   }
 
   .js [data-reveal] .feature__media[data-sp].is-ready,
@@ -1192,6 +1638,588 @@ html:not(.js) .site-nav::before {
     grid-auto-columns: min(80vw, 543px);
     grid-template-rows: minmax(0, 1fr) auto;
     height: 572px;
+  }
+}
+
+/* 5.5c Estudos de caso */
+/* Segue a seção de casos de crosby.ai: cabeçalho com o título à esquerda e o
+   botão "See all case studies" à direita e, abaixo, os cards (.case-card) lado
+   a lado, o primeiro escuro e mais largo (1,15 para 1), o segundo claro. Até
+   767px ficam um abaixo do outro. O card escuro leva .surface-dark no HTML e
+   não muda com o tema da página; o claro usa os tokens da página, então
+   escurece junto com ela no fade (page-theme.js). Num card, a frase do
+   resultado cresce e empurra o cliente e o botão para a base, e é isso que
+   alinha a base dos dois cards.
+   O "Read case study" do card leva à página do caso (case-hospitality.html,
+   com os estilos na 5.5d). Até 02/12/2026 o caso completo abria aqui mesmo,
+   abaixo dos cards. */
+
+.cases {
+  background: var(--bg);
+}
+
+.cases__inner {
+  padding-block: 72px 96px;
+}
+
+.cases__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-bottom: 32px;
+}
+
+/* O título ocupa o que sobra ao lado do botão e quebra em linhas se precisar;
+   o botão só desce para a linha de baixo quando sobram menos de 280px */
+.cases__title {
+  flex: 1 1 280px;
+  font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1.1;
+}
+
+/* Botões da seção: o contorno é mais marcado que o padrão, para o botão se ler
+   tanto no card claro quanto no escuro: 50% da cor do texto, que dá 3:1 com o
+   fundo do card claro (na referência, 35% e 45%). No hover o fundo recebe um
+   pouco da cor do texto. */
+.cases .btn--secondary {
+  gap: 12px;
+  border-color: color-mix(in srgb, var(--fg) 50%, transparent);
+  transition: background-color 140ms;
+}
+
+.cases .btn--secondary:hover {
+  opacity: 1;
+}
+
+.cases .btn--secondary[href]:hover {
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+}
+
+/* Ainda sem destino (sem href no HTML): não reage ao ponteiro */
+.cases .btn--secondary:not([href]) {
+  cursor: default;
+}
+
+.cases__arrow {
+  flex: none;
+}
+
+.cases__cards {
+  display: grid;
+  gap: 16px;
+}
+
+.case-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 400px;
+  padding: clamp(28px, 4vw, 56px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg-raised);
+}
+
+/* O card escuro usa o escuro da marca, não o tom de área demarcada */
+.case-card.surface-dark {
+  background: var(--bg);
+}
+
+/* Logo do cliente, no topo do card, como na referência: um espaço de 48px de
+   altura com o logo em uma cor só, a do texto do card (.client-logo, bloco 4).
+   No card que ainda não tem logo, o mesmo espaço leva um rótulo. */
+.case-card__logo {
+  --client-logo-h: 48px;
+  display: flex;
+  align-items: center;
+  height: 48px;
+}
+
+.case-card__label {
+  font-size: var(--fs-legal);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+.case-card__statement {
+  flex: 1 1 auto;
+  margin-block: 40px 32px;
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.25;
+}
+
+.case-card__client {
+  display: grid;
+  gap: 4px;
+  font-size: var(--fs-small);
+}
+
+.case-card__client strong {
+  font-weight: 600;
+}
+
+.case-card__client span {
+  color: var(--fg-muted);
+}
+
+.case-card__btn {
+  margin-top: 32px;
+}
+
+@media (min-width: 768px) {
+  .cases__head {
+    margin-bottom: 56px;
+  }
+
+  .cases__cards {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .case-card {
+    min-height: 470px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cases__inner {
+    padding-block: 96px 120px;
+  }
+}
+
+/* Entrada ao rolar, como na 5.4, com um deslocamento menor: o cabeçalho e cada
+   card começam 32px abaixo e transparentes, e sobem para o lugar quando entram
+   na tela (reveal.js põe .is-revealed, uma vez só). O segundo card entra 120ms
+   depois do primeiro. Só vale com JavaScript, e não vale para quem pede
+   movimento reduzido. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .cases [data-reveal] {
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+      opacity 800ms ease,
+      transform 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .js .cases [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js .cases .case-card + .case-card[data-reveal] {
+    transition-delay: 120ms;
+  }
+}
+
+/* 5.5d Página de estudo de caso (case-hospitality.html) */
+/* Página própria do caso, aberta pelo "Read case study" do card. A estrutura
+   segue as páginas de cliente de crosby.ai (crosby.ai/cursor), de cima para
+   baixo:
+   1. .story__head: link de volta e título, centralizados.
+   2. .story__banner: faixa escura com o logo do cliente e o da Modern, em
+      branco (.client-logo, bloco 4), sobre uma grade de linhas que some no
+      centro. Leva .surface-dark no HTML.
+   3. .story__stats: três números centralizados, entre duas linhas.
+   4. .story__brief: resumo em três colunas (cliente, desafio, solução), com
+      títulos pequenos, na fonte de texto.
+   5. .story__body: a leitura longa, numa coluna de 720px, em seções com título
+      serifado (.story-section). Os passos da abordagem são uma lista numerada
+      (.story-steps) e os resultados, um painel escuro mais largo que a coluna
+      (.story-outcomes, com .surface-dark no HTML), no lugar em que a referência
+      põe os painéis de depoimento. A partir de 1280px aparece à esquerda o
+      índice das seções (.story__toc), que acompanha a rolagem; toc.js marca o
+      link da seção que está sendo lida.
+   6. .story-cta: chamada final, num painel demarcado.
+   A barra de navegação fica o tempo todo no bloco escuro (data-nav-solid, em
+   nav.js), porque aqui não há hero por trás dela; .story reserva a altura dela.
+   A página é sempre clara: não carrega page-theme.js. */
+
+.story {
+  padding-top: var(--nav-h);
+  padding-bottom: 72px;
+  background: var(--bg);
+}
+
+.story__head {
+  padding-block: 40px 32px;
+  text-align: center;
+}
+
+.story__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap);
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+
+.story__title {
+  max-width: 900px;
+  margin: 12px auto 0;
+  font-size: clamp(32px, 4.4vw, 56px);
+  line-height: 1.08;
+}
+
+/* Banner: os dois logos no centro, com um "×" entre eles. A grade de fundo usa
+   a cor das linhas da superfície escura e some no centro, atrás dos logos. */
+.story__banner {
+  --client-logo-h: 34px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 48px);
+  box-sizing: border-box;
+  min-height: 200px;
+  padding: 32px 20px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.story__banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-position: center;
+  background-size: 48px 48px;
+  opacity: 0.7;
+  -webkit-mask-image: radial-gradient(ellipse 62% 78% at 50% 50%, transparent 35%, #000 100%);
+  mask-image: radial-gradient(ellipse 62% 78% at 50% 50%, transparent 35%, #000 100%);
+}
+
+.story__banner > * {
+  position: relative;
+}
+
+/* O logo da Modern é de traço fino e tem o nome pequeno: um pouco maior, pesa o
+   mesmo que o do cliente ao lado */
+.story__banner .client-logo--modern {
+  --client-logo-scale: 1.15;
+}
+
+.story__banner-x {
+  font-size: 20px;
+  line-height: 1;
+  color: var(--fg-subtle);
+}
+
+.story__stats {
+  display: grid;
+  gap: 32px;
+  margin: 32px 0 0;
+  padding: 32px 0;
+  border-block: 1px solid var(--line);
+  list-style: none;
+  text-align: center;
+}
+
+.story-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.story-stat__value {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5.4vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.story-stat__label {
+  max-width: 260px;
+  color: var(--fg-muted);
+  text-wrap: balance;
+}
+
+.story__brief {
+  display: grid;
+  gap: 32px;
+  padding-block: 48px 8px;
+}
+
+/* É um h2, mas pequeno e na fonte de texto, como na referência */
+.story-brief__title {
+  margin-bottom: 12px;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--fg-muted);
+}
+
+.story-brief p {
+  line-height: 1.7;
+}
+
+.story__body {
+  margin-top: 24px;
+  padding-inline: var(--gutter);
+}
+
+.story__toc {
+  display: none;
+}
+
+.story__sections {
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+}
+
+.story-section {
+  padding-block: 40px;
+}
+
+.story-section__title {
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.1;
+}
+
+.story-section__text {
+  margin-top: 28px;
+  line-height: 1.7;
+}
+
+.story-section__text p + p {
+  margin-top: 20px;
+}
+
+/* Abordagem: passos numerados (01, 02...), com o número numa coluna própria e
+   uma linha entre um passo e o seguinte */
+.story-steps {
+  counter-reset: story-step;
+  margin: 32px 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+}
+
+.story-step {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  row-gap: 6px;
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+  counter-increment: story-step;
+}
+
+.story-step::before {
+  content: counter(story-step, decimal-leading-zero);
+  grid-row: 1 / span 2;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  line-height: 30px; /* a altura de linha do título ao lado, para o número ficar na primeira linha */
+  color: var(--fg-subtle);
+}
+
+.story-step__title {
+  grid-column: 2;
+  font-size: 24px;
+  line-height: 30px;
+}
+
+.story-step p {
+  grid-column: 2;
+  line-height: 1.7;
+  color: var(--fg-muted);
+}
+
+/* Resultados: painel escuro, com uma linha acima de cada item */
+.story-outcomes {
+  display: grid;
+  gap: 32px;
+  margin: 32px 0 0;
+  padding: 32px 24px;
+  border-radius: var(--radius-card);
+  list-style: none;
+}
+
+.story-outcome {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.story-outcome__title {
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.story-outcome p {
+  margin-top: 10px;
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+
+.story-cta {
+  padding: 24px var(--gutter) 0;
+}
+
+.story-cta__panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  max-width: 960px;
+  margin-inline: auto;
+  padding: 32px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg-raised);
+}
+
+.story-cta__text {
+  flex: 1 1 320px;
+  max-width: 600px;
+}
+
+.story-cta__title {
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.story-cta__text p {
+  margin-top: 10px;
+  color: var(--fg-muted);
+}
+
+@media (min-width: 640px) {
+  .story__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 40px 0;
+  }
+
+  .story-outcomes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 48px;
+    padding: 48px;
+  }
+
+  .story-cta__panel {
+    padding: 32px;
+  }
+}
+
+@media (min-width: 768px) {
+  .story {
+    padding-bottom: 96px;
+  }
+
+  .story__head {
+    padding-block: 56px 40px;
+  }
+
+  /* A proporção do banner da referência, 3:1 */
+  .story__banner {
+    --client-logo-h: 52px;
+    min-height: 0;
+    aspect-ratio: 3 / 1;
+  }
+
+  .story__banner-x {
+    font-size: 32px;
+  }
+
+  .story__stats {
+    margin-top: 40px;
+  }
+}
+
+@media (min-width: 900px) {
+  .story__brief {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    padding-block: 64px 24px;
+  }
+
+  .story-section {
+    padding-block: 48px;
+  }
+}
+
+/* O painel de resultados passa 64px de cada lado da coluna de texto, como os
+   painéis de depoimento da referência */
+@media (min-width: 960px) {
+  .story-outcomes {
+    margin-inline: -64px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .story__banner {
+    --client-logo-h: 72px;
+  }
+}
+
+/* Índice das seções, à esquerda da coluna de texto. É uma coluna da grade de
+   .story__body e fica preso abaixo da barra de navegação enquanto a leitura
+   longa passa; some junto com ela. O link da seção lida (aria-current, posto
+   por toc.js) fica na cor do texto e mais pesado. */
+@media (min-width: 1280px) {
+  .story__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--container-narrow)) minmax(0, 1fr);
+  }
+
+  .story__toc {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--nav-h) + 40px);
+    display: flex;
+    flex-direction: column;
+    width: 160px;
+    margin-top: 52px;
+    font-size: var(--fs-legal);
+  }
+
+  .story__toc a {
+    padding-block: 4px;
+    overflow: hidden;
+    color: var(--fg-muted);
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 140ms;
+  }
+
+  .story__toc a[aria-current] {
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .story__sections {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+    margin-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story__toc a {
+    transition: none;
+  }
+}
+
+/* Sem JavaScript, até 1023px a barra de navegação volta para o fluxo da página
+   (5.1) e não é preciso reservar a altura dela */
+@media (max-width: 1023px) {
+  html:not(.js) .story {
+    padding-top: 0;
   }
 }
 

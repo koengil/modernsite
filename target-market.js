@@ -148,10 +148,11 @@
 
     if ("animate" in card && "IntersectionObserver" in window) {
       let armed = true; // escondido, esperando entrar na tela
+      const stacked = () => Boolean(card.closest(".is-stacked")); // na pilha fixa, quem dispara é stack.js
 
       new IntersectionObserver(
         ([entry]) => {
-          if (reduced.matches) return;
+          if (reduced.matches || stacked()) return;
           if (entry.intersectionRatio >= START_AT) {
             if (armed) {
               armed = false;
@@ -166,6 +167,24 @@
         },
         { threshold: [0, START_AT] }
       ).observe(card);
+
+      // Pilha fixa (stack.js): o ciclo começa quando o card chega à frente, para
+      // quando ele sai ou fica coberto, e fica no primeiro líder quando a pilha se desfaz
+      card.addEventListener("stack:front", () => {
+        if (reduced.matches) return;
+        armed = false;
+        play();
+      });
+      card.addEventListener("stack:back", () => {
+        stop();
+        card.classList.remove("is-ready");
+        armed = true;
+      });
+      card.addEventListener("stack:release", () => {
+        stop();
+        card.classList.add("is-ready");
+        armed = false;
+      });
 
       reduced.addEventListener("change", () => {
         stop();
